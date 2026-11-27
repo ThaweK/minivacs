@@ -1,107 +1,138 @@
+<p align="center"><img src="docs/logo.png" width="128" alt="vacs mini logo"></p>
+
 # vacs mini
 
-**Pobierz:** [`vacs-mini.exe` z najnowszego wydania](https://github.com/ThaweK/minivacs/releases/latest)
-(Windows 10/11 x64, pojedynczy plik, WebView2 jest w systemie).
+A small, frameless, always-on-top panel (300×118 px by default) for controlling [vacs](https://vacs.network)
+through its [Remote Control API](https://docs.vacs.network/advanced/remote-api/). Audio still runs through the
+vacs desktop app — vacs mini is only a remote.
 
-Mały panel (domyślnie 300×118 px, bez ramki, zawsze na wierzchu) do sterowania [vacs](https://vacs.network) przez
-[Remote Control API](https://docs.vacs.network/advanced/remote-api/). Dźwięk dalej idzie przez desktopowe vacs —
-vacs mini to tylko pilot.
+**Download:** [`vacs-mini.exe` from the latest release](https://github.com/ThaweK/minivacs/releases/latest)
+(Windows 10/11 x64, single file; WebView2 ships with Windows).
 
-Nieoficjalne narzędzie — niezwiązane z projektem vacs; korzysta wyłącznie z jego publicznego Remote Control API.
+Unofficial tool, not affiliated with the vacs project; it only uses the public Remote Control API.
+Stack: Tauri v2 (Rust + WebView2), UI in plain HTML/JS (`ui/`). No Node, no bundler.
 
-Stos: Tauri v2 (Rust + WebView2), UI w czystym HTML/JS (`ui/`). Bez Node, bez bundlera.
+## Quick start
 
-## Funkcje
+1. **Enable Remote Control in vacs (localhost only).** vacs → *Settings → Advanced* → tick **Enable Remote Control**
+   and set the listen address to **`127.0.0.1:9600`**. Keep it on `127.0.0.1`: the API has no authentication
+   and no encryption, so it must not be reachable from the network.
+2. **Check that vacs is listening.** Open <http://127.0.0.1:9600> in a browser — vacs serves its web UI there.
+   (The vacs log also shows `Remote control server listening on …`.)
+3. **Run `vacs-mini.exe`.** It connects to `ws://127.0.0.1:9600/ws` on its own and keeps reconnecting every 2 s,
+   so the start order does not matter. The dot in the title bar turns green once vacs is connected to the network.
+   A different address/port can be set in vacs mini → ⚙ → *vacs address*.
+4. **Add tiles.** ⚙ → *+ Add tile* → pick a station (suggestions come from vacs, your vacs profile and the Polish
+   dataset) → *Save*. Optional: copy [`vacs-mini.example.json`](vacs-mini.example.json) next to the exe as
+   `vacs-mini.json` for ready-made ACC / APP / TWR layouts for EPWW.
 
-- Kafelki szybkiego wybierania (dowolna liczba): stacja `STN`, pozycja `POS` albo folder `DIR`; szare, gdy offline.
-- Klik: dzwoń / odbierz (gdy ta stacja dzwoni) / rozłącz (albo usuń z konferencji). Prawy klik: połączenie **PRIO**.
-- Duży przycisk w dwóch liniach — słowo na górze, nazwa pod spodem: `ANSWER` (miga, czerwony dla PRIO),
-  `CALLING` (po najechaniu `CANCEL`), `END`. Gdy ktoś dzwoni w trakcie rozmowy: ANSWER + mały `END` dla bieżącej.
-- Brak odrzucania połączeń — vacs go nie ma (także w oficjalnym UI); `signaling_end_call` od odbiorcy serwer ignoruje.
-- Folder: przycisk `▸ online/wszystkie`, lista stacji w osobnym oknie z boku panelu (może wychodzić poza okno).
-  Folder przejmuje najpilniejszy stan swoich stacji (dzwoni / PRIO / rozmowa). W liście: klik, prawy klik = PRIO,
-  `1`–`9`, `Esc` zamyka. Separatory: `---` (cienka linia) i `--- tekst ---`.
-- Kafelki: Auto (rząd albo kolumna zależnie od kształtu okna) / tylko poziomo / tylko pionowo; opcja **Dynamic**
-  dokłada kolumny i rzędy, gdy jest miejsce (siatka dobierana do rozmiaru okna). Jeśli w żadnej siatce etykiety
-  się nie mieszczą (ucięte do „…”), Dynamic sam się wyłącza i zostaje zwykły rząd / kolumna.
-- Minimalny rozmiar panelu: 40×80 px — chwytając **od środka okna** prawą lub dolną krawędź albo uchwyt w rogu.
-  Systemowa ramka tuż za krawędzią (przeciąganie przez Windows) kończy się na ok. 116 px szerokości (minimum okien
-  z paskiem tytułu; tao zostawia ten styl także w oknach bez ramki). Przy wąskim oknie pasek tytułu chowa `TOP`
-  i kropkę, ⚙ i ✕ zostają.
-- Układy (layouts) przełączane automatycznie po zalogowaniu, z warunkami logicznymi — patrz niżej.
-- Podpowiedzi ID w ustawieniach: własna stacja, online z vacs, profil vacs (z nazwą klawisza), polski dataset
-  (`ui/vacs-ids-ep.js`, wygenerowany z vacs-data — odświeżyć, gdy dataset się zmieni).
-- Etykiety użytkownika mają pierwszeństwo przed ID (ID skraca się pierwsze); ID można ukryć („Show station IDs…”).
-- Klawisze (fokus w oknie): `Enter`/`Spacja` odbierz/rozłącz, `Esc` zamyka listę albo kończy bieżącą rozmowę
-  przy połączeniu w trakcie, `1`–`9` kafelki (`Shift` = PRIO).
-- Zmiana rozmiaru krawędziami albo uchwytem w rogu; pozycja i rozmiar okna zapisują się w `vacs-mini.json`.
+Windows SmartScreen may warn on first start because the exe is not code-signed (*More info → Run anyway*).
 
-## Plik konfiguracyjny `vacs-mini.json`
+## Features
 
-Leży **obok exe** (wersja portable); jeśli folder jest tylko do odczytu — w `%APPDATA%\pl.p21.vacsmini\`.
-Ścieżka jest widoczna w ustawieniach (sekcja *Config file*). Plik można edytować ręcznie i wczytać przyciskiem
-**Reload file**. Przy pierwszym uruchomieniu stare ustawienia przenoszą się do układu „Default”.
-Przykład z polskimi stacjami: [`vacs-mini.example.json`](vacs-mini.example.json) (skopiuj obok exe jako `vacs-mini.json`).
+- Quick-dial tiles (any number): station `STN`, position `POS` or folder `DIR`; grey while offline.
+- Click: call / answer (when that station is ringing) / hang up (or drop it from a conference). Right-click: **PRIO** call.
+- Big two-line button — action on top, name below: `ANSWER` (blinking, red for PRIO), `CALLING` (shows `CANCEL`
+  on hover), `END`. Incoming call during a call: ANSWER plus a small `END` for the current call.
+- No call rejection — vacs does not have one (not in its own UI either); the server ignores `signaling_end_call`
+  from the callee.
+- Call state colours follow the P21 labels: incoming = ARR yellow, outgoing = DEP cyan, in call = OVER salmon.
+- Folders: a tile showing `▸ online/total` that opens a station list in its own window next to the panel (it may
+  extend outside the panel). A folder takes the most urgent state of its stations (ringing / PRIO / in call).
+  In the list: click, right-click = PRIO, `1`–`9`, `Esc` closes. Separators: `---` (thin line) and `--- text ---`.
+- Tile arrangement: Auto (row or column depending on the window shape) / horizontal only / vertical only;
+  **Dynamic** adds rows and columns when there is room. If labels do not fit in any grid (cut to "…"),
+  Dynamic switches itself off and the plain row / column is used.
+- Minimum panel size 40×80 px — grab the right or bottom edge **from inside the window**, or the corner grip.
+  The native frame just outside the edge (Windows sizing) stops at about 116 px wide (minimum for windows with a
+  caption style; tao keeps that style on frameless windows too). In a narrow panel the title bar hides `TOP` and
+  the dot; ⚙ and ✕ stay.
+- Layouts switched automatically on login, with logical conditions — see below.
+- ID suggestions in the settings: own station, online in vacs, your vacs profile (with the key label), Polish
+  dataset (`ui/vacs-ids-ep.js`, generated from vacs-data — regenerate when the dataset changes).
+- Your labels win over station IDs (the ID is shortened first); IDs can be hidden ("Show station IDs…").
+- Keys (window focused): `Enter` / `Space` answer / hang up, `Esc` closes the list or ends the current call while
+  another one is ringing, `1`–`9` tiles (`Shift` = PRIO).
+- Window position and size are stored in `vacs-mini.json`.
 
-Globalne: adres vacs, stacja źródłowa, `list` (wymiary listy folderu), `tiles`, `window`, always-on-top.
-Układy (`layouts`) zawierają **tylko** strukturę kafelków / folderów / stacji.
+## Config file `vacs-mini.json`
 
-### Układy i warunki
+Lives **next to the exe** (portable); if that folder is read-only, in `%APPDATA%\pl.p21.vacsmini\`.
+The path is shown in the settings (*Config file*). The file can be edited by hand and loaded with **Reload file**.
+Example with Polish stations: [`vacs-mini.example.json`](vacs-mini.example.json).
 
-- Układy sprawdzane są po kolei; wygrywa **pierwszy, którego warunek jest prawdziwy**. Układ bez warunku
-  to zapasowy (fallback). Tryb „Always: X” w ustawieniach wymusza układ ręcznie.
-- Warunek może mieć też każdy kafelek (`show if …`) i każda linia folderu (`… if <warunek>`).
-  Separator chowa się, gdy wszystkie linie pod nim są ukryte.
+Global: vacs address, call source station, `list` (folder list size), `tiles`, `window`, always-on-top.
+Layouts (`layouts`) hold **only** the structure of tiles / folders / stations.
 
-| Funkcja | Znaczenie | Przykład |
+### Layouts and conditions
+
+- Layouts are checked top to bottom; the **first one whose condition is true** wins. A layout without a condition
+  is the fallback. *Mode → Always: X* in the settings forces a layout.
+- Every tile (`show if …`) and every folder line (`… if <condition>`) can have a condition too.
+  A separator hides itself when all lines below it are hidden.
+
+| Function | Meaning | Example |
 |---|---|---|
-| `pos(...)` | mój zalogowany callsign | `pos(EPWW_*_CTR)` |
-| `profile(...)` | mój profil vacs | `profile(ACC_EPWW)` |
-| `covers(...)` | stacja, którą teraz obsługuję (także top-down) | `covers(EPWA_TWR)` |
-| `online(...)` | stacja online (ktokolwiek) | `online(EPKK_TMA_*)` |
-| `posonline(...)` | callsign zalogowany (ktokolwiek) | `posonline(EPKK_APP)` |
-| `cid(...)` | mój VATSIM CID | `cid(1234567)` |
-| `connected` | połączony z siecią vacs | |
+| `pos(...)` | my logged-in callsign | `pos(EPWW_*_CTR)` |
+| `profile(...)` | my vacs profile | `profile(ACC_EPWW)` |
+| `covers(...)` | a station I currently own (top-down included) | `covers(EPWA_TWR)` |
+| `online(...)` | station online (anyone) | `online(EPKK_TMA_*)` |
+| `posonline(...)` | callsign logged in (anyone) | `posonline(EPKK_APP)` |
+| `cid(...)` | my VATSIM CID | `cid(1234567)` |
+| `connected` | connected to the vacs network | |
 
-Kilka ID w nawiasie = którykolwiek z nich; `*` i `?` to wieloznaczniki (bez rozróżniania wielkości liter).
-Bramki: `and` / `&&`, `or` / `||`, `not` / `!`, nawiasy; priorytet `not` > `and` > `or`.
+Several IDs in one function = any of them; `*` and `?` are wildcards (case-insensitive).
+Gates: `and` / `&&`, `or` / `||`, `not` / `!`, brackets; precedence `not` > `and` > `or`.
 
 ```
-pos(EPWA_*APP) and not covers(EPWA_TWR)          # EPWA_APP, EPWA_N_APP, … gdy nie mam top-downu na TWR
+pos(EPWA_*APP) and not covers(EPWA_TWR)          # EPWA_APP, EPWA_N_APP, … without top-down on TWR
 (profile(ACC_EPWW) or pos(EPWW_*)) and online(EPKK_*)
-EPWA_GND Okęcie GND if online(EPWA_GND)           # linia folderu tylko, gdy GND jest online
---- Gdańsk --- if pos(EPWW_*)                     # sekcja tylko dla ACC
+EPWA_GND Okecie GND if online(EPWA_GND)           # folder line only while GND is online
+--- Gdansk --- if pos(EPWW_*)                     # section only for ACC
 ```
 
-Uwaga: `pos(EPWA_*_APP)` **nie** pasuje do `EPWA_APP` (wymaga czegoś między podkreślnikami) —
-użyj `pos(EPWA_*APP)` albo `pos(EPWA_APP, EPWA_*_APP)`. Ustawienia pokazują na żywo, czy warunek jest
-teraz prawdziwy, oraz Twoją pozycję / profil / obsługiwane stacje; błędny warunek blokuje zapis.
+Note: `pos(EPWA_*_APP)` does **not** match `EPWA_APP` (it needs something between the underscores) —
+use `pos(EPWA_*APP)` or `pos(EPWA_APP, EPWA_*_APP)`. The settings show live whether a layout condition is true
+right now, plus your position / profile / owned stations; an invalid condition blocks saving.
+The full reference is in the app: ⚙ → *Conditions help*.
 
-## Wymagania w vacs
+## Building (Windows)
 
-Settings → Advanced → **Enable Remote Control**, listen address najlepiej `127.0.0.1:9600`
-(API nie ma autoryzacji ani szyfrowania — nie wystawiać na sieć).
-
-## Budowanie (Windows)
-
-Jednorazowo: [rustup](https://rustup.rs) z toolchainem `stable-msvc` oraz MSVC Build Tools (VS 2019/2022+).
+Once: [rustup](https://rustup.rs) with the `stable-msvc` toolchain and the MSVC Build Tools (VS 2019/2022+).
 
 ```bat
 cd src-tauri
 cargo build --release --features tauri/custom-protocol
 ```
 
-Wynik: `src-tauri\target\release\vacs-mini.exe` (kilka MB). Z [tauri-cli](https://v2.tauri.app/reference/cli/)
-można też `cargo tauri build --no-bundle` albo `cargo tauri dev` (hot-reload UI).
+Output: `src-tauri\target\release\vacs-mini.exe` (a few MB). With [tauri-cli](https://v2.tauri.app/reference/cli/)
+you can also use `cargo tauri build --no-bundle` or `cargo tauri dev` (UI hot reload).
 
-UI działa też w zwykłej przeglądarce (otwórz `ui/index.html`) — bez always-on-top, bez osobnych okien
-i bez pliku konfiguracyjnego (ustawienia w pamięci przeglądarki). Parametr `?addr=host:port` nadpisuje adres vacs.
+The logo and app icons are generated by `python3 tools/make_logo.py` (Pillow).
 
-## Znane ograniczenia / do sprawdzenia na żywym vacs
+### Running the UI from source in a browser
 
-- Kształt `invitedTargets` / `joinedParticipants` nie jest opisany dokładnie; parser jest tolerancyjny
-  (CallTarget, CallSource albo CID). Log w ustawieniach pokazuje surowe payloady.
-- Stacja źródłowa: auto = `defaultCallSources[0]`, potem własna stacja; przy `invalid-argument` ponawia bez `stationId`.
-- Połączenie trwające w momencie startu vacs mini nie jest widoczne (stan rozmów jest tylko w niestabilnym `store:sync`).
-- Brak PTT i mute — API tego nie udostępnia.
-- API vacs nie gwarantuje kompatybilności wstecznej.
+The UI also runs in a normal browser against a local vacs — handy for working on it without building:
+
+```bat
+cd ui
+python -m http.server 8000
+```
+
+Open <http://localhost:8000/?addr=127.0.0.1:9600>. In the browser there is no always-on-top, no separate
+windows and no config file (settings live in browser storage); `?addr=host:port` overrides the vacs address.
+
+## Known limitations / to verify against live vacs
+
+- The shape of `invitedTargets` / `joinedParticipants` is not documented exactly; the parser is tolerant
+  (CallTarget, CallSource or CID). The log in the settings shows raw payloads (*Copy log*).
+- Call source station: auto = `defaultCallSources[0]`, then the own station; on `invalid-argument` it retries
+  without `stationId`.
+- A call already in progress when vacs mini starts is not shown (call state is only in the unstable `store:sync`).
+- No PTT and no mute — the API does not expose them.
+- The vacs API makes no backward-compatibility promises.
+
+## Licence notes
+
+`ui/vacs-ids-ep.js` is derived from the vacs-data dataset and is licensed under CC BY-NC-SA 4.0 —
+see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
