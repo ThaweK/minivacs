@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "addr": "127.0.0.1:9600",
+  "sourceStation": "",
+  "onTop": true,
+  "showIds": false,
+  "list": { "side": "auto", "width": 180, "rowHeight": 26, "maxRows": 12, "closeOnDial": true },
+  "tiles": { "flow": "auto", "dynamic": true },
+  "window": null,
+  "layoutMode": "auto",
+  "layouts": [
+    {
+      "name": "ACC",
+      "when": "profile(ACC_EPWW) or pos(EPWW_*_CTR)",
+      "presets": [
+        { "label": "FMP", "kind": "station", "id": "EPWW_FMP", "when": "" },
+        { "label": "WA TWR", "kind": "station", "id": "EPWA_TWR", "when": "" },
+        { "label": "WA APP", "kind": "station", "id": "EPWA_TMA", "when": "not covers(EPWA_TMA)" },
+        { "label": "KRK APP", "kind": "station", "id": "EPKK_TMA_W", "when": "not covers(EPKK_TMA_W)" },
+        {
+          "label": "SECT", "kind": "folder", "id": "", "when": "",
+          "entries": [
+            { "kind": "sep", "label": "ACC", "when": "" },
+            { "kind": "station", "id": "EPWW_C", "label": "Sektor C", "when": "not covers(EPWW_C)" },
+            { "kind": "station", "id": "EPWW_D", "label": "Sektor D", "when": "not covers(EPWW_D)" },
+            { "kind": "station", "id": "EPWW_DTC", "label": "Sektor DTC", "when": "not covers(EPWW_DTC)" },
+            { "kind": "station", "id": "EPWW_E", "label": "Sektor E", "when": "not covers(EPWW_E)" },
+            { "kind": "station", "id": "EPWW_J", "label": "Sektor J", "when": "not covers(EPWW_J)" },
+            { "kind": "sep", "label": "", "when": "" },
+            { "kind": "station", "id": "EPWA_FIS_C", "label": "FIS C", "when": "online(EPWA_FIS_C)" },
+            { "kind": "station", "id": "EPKK_FIS", "label": "FIS Krakow", "when": "online(EPKK_FIS)" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "APP",
+      "when": "profile(APP_EPWW) or pos(EPWA_*APP, EPKK_*APP)",
+      "presets": [
+        { "label": "TWR", "kind": "station", "id": "EPWA_TWR", "when": "pos(EPWA_*)" },
+        { "label": "TWR", "kind": "station", "id": "EPKK_TWR", "when": "pos(EPKK_*)" },
+        { "label": "ACC", "kind": "station", "id": "EPWW_C", "when": "" },
+        {
+          "label": "TMA", "kind": "folder", "id": "", "when": "",
+          "entries": [
+            { "kind": "sep", "label": "Warszawa", "when": "" },
+            { "kind": "station", "id": "EPWA_TMA_N", "label": "WA APP N", "when": "not covers(EPWA_TMA_N)" },
+            { "kind": "station", "id": "EPWA_TMA_S", "label": "WA APP S", "when": "not covers(EPWA_TMA_S)" },
+            { "kind": "station", "id": "EPWA_DIR", "label": "WA DIR", "when": "" },
+            { "kind": "sep", "label": "Krakow", "when": "" },
+            { "kind": "station", "id": "EPKK_TMA_W", "label": "KRK APP W", "when": "not covers(EPKK_TMA_W)" },
+            { "kind": "station", "id": "EPKK_TMA_E", "label": "KRK APP E", "when": "not covers(EPKK_TMA_E)" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "TWR",
+      "when": "profile(TWR_EPWW) or pos(*_TWR, *_GND, *_DEL)",
+      "presets": [
+        { "label": "APP", "kind": "station", "id": "EPWA_TMA", "when": "pos(EPWA_*)" },
+        { "label": "APP", "kind": "station", "id": "EPKK_TMA_W", "when": "pos(EPKK_*)" },
+        { "label": "GND", "kind": "station", "id": "EPWA_GND", "when": "pos(EPWA_*) and not covers(EPWA_GND)" },
+        { "label": "DEL", "kind": "station", "id": "EPWA_DEL", "when": "pos(EPWA_*) and not covers(EPWA_DEL)" }
+      ]
+    },
+    {
+      "name": "Default",
+      "when": "",
+      "presets": [
+        { "label": "ACC", "kind": "station", "id": "EPWW_C", "when": "" },
+        { "label": "WA TWR", "kind": "station", "id": "EPWA_TWR", "when": "" }
+      ]
+    }
+  ]
+}

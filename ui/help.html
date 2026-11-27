@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>vacs mini — config help</title>
+  <style>
+    :root { --bg: #15191e; --bar: #0e1114; --line: #3a434d; --text: #e6e9ec; --dim: #8a949e; --acc: #2f6fb3; --ok: #2e9e4f; }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font: 13px/1.45 "Segoe UI", system-ui, sans-serif; }
+    main { padding: 14px 18px 24px; max-width: 760px; }
+    h1 { font-size: 16px; margin: 0 0 4px; }
+    h2 { font-size: 13px; margin: 20px 0 6px; padding-bottom: 3px; border-bottom: 1px solid var(--line); color: var(--text); text-transform: uppercase; letter-spacing: .5px; }
+    p { margin: 6px 0; }
+    .lead { color: var(--dim); }
+    code, pre { font: 12px/1.45 Consolas, monospace; }
+    code { background: var(--bar); border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; }
+    pre { background: var(--bar); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; margin: 6px 0; overflow-x: auto; white-space: pre; }
+    pre .c { color: var(--dim); }
+    table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+    th, td { text-align: left; padding: 4px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--dim); font-weight: 600; font-size: 11px; text-transform: uppercase; }
+    td:first-child { white-space: nowrap; }
+    .note { border-left: 3px solid var(--acc); padding: 4px 10px; background: var(--bar); margin: 8px 0; }
+    ul { margin: 6px 0; padding-left: 20px; }
+    li { margin: 2px 0; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>vacs mini — layouts &amp; conditions</h1>
+  <p class="lead">Everything here is stored in <code>vacs-mini.json</code> next to the exe. Edit it in Settings, or by hand and press <b>Reload file</b>.</p>
+
+  <h2>Layouts</h2>
+  <ul>
+    <li>A layout is a set of tiles (stations, positions, folders). Window and list sizes are global.</li>
+    <li>Layouts are checked top to bottom; the <b>first layout whose condition is true</b> is used. A layout with an empty condition is the fallback.</li>
+    <li>Mode <b>Always: X</b> forces one layout regardless of conditions.</li>
+    <li>The layout switches automatically when you log in to another position. While vacs is not connected, your position and profile are unknown, so <code>pos()</code> / <code>profile()</code> are false and the fallback layout is used.</li>
+  </ul>
+
+  <h2>Condition functions</h2>
+  <table>
+    <tr><th>Function</th><th>True when</th><th>Example</th></tr>
+    <tr><td><code>pos(…)</code></td><td>my logged-in callsign matches</td><td><code>pos(EPWW_*_CTR)</code></td></tr>
+    <tr><td><code>profile(…)</code></td><td>my vacs profile matches</td><td><code>profile(ACC_EPWW)</code></td></tr>
+    <tr><td><code>covers(…)</code></td><td>I currently own the station (top-down included)</td><td><code>covers(EPWA_TWR)</code></td></tr>
+    <tr><td><code>online(…)</code></td><td>the station is online (anyone)</td><td><code>online(EPKK_TMA_*)</code></td></tr>
+    <tr><td><code>posonline(…)</code></td><td>the callsign is logged in (anyone)</td><td><code>posonline(EPKK_APP)</code></td></tr>
+    <tr><td><code>cid(…)</code></td><td>my VATSIM CID matches</td><td><code>cid(1234567)</code></td></tr>
+    <tr><td><code>connected</code></td><td>connected to the vacs network</td><td><code>not connected</code></td></tr>
+    <tr><td><code>true</code> / <code>false</code></td><td>always / never</td><td></td></tr>
+  </table>
+  <p>Several IDs in one function mean <b>any of them</b>: <code>pos(EPWA_APP, EPKK_APP)</code>. <code>*</code> matches any text, <code>?</code> one character. Case does not matter.</p>
+
+  <h2>Logic gates</h2>
+  <table>
+    <tr><th>Gate</th><th>Write as</th></tr>
+    <tr><td>AND</td><td><code>and</code> &nbsp; <code>&amp;&amp;</code> &nbsp; <code>&amp;</code></td></tr>
+    <tr><td>OR</td><td><code>or</code> &nbsp; <code>||</code> &nbsp; <code>|</code></td></tr>
+    <tr><td>NOT</td><td><code>not</code> &nbsp; <code>!</code></td></tr>
+    <tr><td>grouping</td><td><code>( … )</code></td></tr>
+  </table>
+  <p>Precedence: <code>not</code> before <code>and</code> before <code>or</code>. Use brackets when in doubt.</p>
+  <pre><span class="c"># Warsaw APP (any sector) without top-down on the tower</span>
+pos(EPWA_*APP) and not covers(EPWA_TWR)
+
+<span class="c"># ACC by profile or callsign, only while Krakow is staffed</span>
+(profile(ACC_EPWW) or pos(EPWW_*)) and online(EPKK_*)
+
+<span class="c"># everything except DEL/GND logins</span>
+not pos(*_DEL, *_GND)</pre>
+
+  <h2>Where conditions go</h2>
+  <ul>
+    <li><b>Layout</b> — "Active if": which layout is used.</li>
+    <li><b>Tile</b> — "show if": the tile is hidden when false.</li>
+    <li><b>Folder line</b> — append <code>if &lt;condition&gt;</code> to the line.</li>
+  </ul>
+
+  <h2>Folder lines</h2>
+  <pre>EPWA_TWR Okecie TWR                  <span class="c">station + your label</span>
+pos:EPKK_APP KRK APP                 <span class="c">position (exact callsign)</span>
+EPWA_GND if online(EPWA_GND)         <span class="c">only while GND is online</span>
+---                                  <span class="c">thin line</span>
+--- Warszawa ---                     <span class="c">line with text</span>
+--- Gdansk --- if pos(EPWW_*)        <span class="c">section only for ACC</span></pre>
+  <p>A separator hides itself when every line below it (up to the next separator) is hidden. A folder whose lines are all hidden disappears.</p>
+
+  <h2>Tips</h2>
+  <div class="note"><code>pos(EPWA_*_APP)</code> does <b>not</b> match <code>EPWA_APP</code> — the pattern needs something between the two underscores. Use <code>pos(EPWA_*APP)</code> or <code>pos(EPWA_APP, EPWA_*_APP)</code>.</div>
+  <ul>
+    <li>Prefer stations (<code>EPWA_TWR</code>) over positions for dialling: a station reaches whoever covers it, including top-down. A position reaches only that exact callsign.</li>
+    <li><code>covers()</code> is handy to hide tiles for stations you are working yourself: <code>not covers(EPWA_GND)</code>.</li>
+    <li>Settings show live whether a layout condition is true right now, plus your position, profile and owned stations. Invalid conditions are marked red and block saving.</li>
+  </ul>
+</main>
+</body>
+</html>
