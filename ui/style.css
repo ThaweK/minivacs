@@ -7,10 +7,15 @@
   --text: #e6e9ec;
   --dim: #6b7580;
   --online: #e6e9ec;
-  --ring: #d9a400;
+  /* P21 label colours: ARRCOL / DEPCOL / OVERCOL */
+  --arr: #f8d848;
+  --dep: #75fbfd;
+  --over: #f3b192;
+  --ring: var(--arr);      /* incoming call */
+  --calling: var(--dep);   /* outgoing call */
+  --active: var(--over);   /* call in progress */
   --prio: #d8333a;
-  --active: #2e9e4f;
-  --calling: #2f6fb3;
+  --ok: #2e9e4f;           /* connected dot, Save button */
   --warn: #c77d1a;
 }
 
@@ -57,7 +62,7 @@ button:disabled { cursor: default; color: var(--dim); }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dim); flex: none; }
 .dot.connecting { background: var(--ring); }
 .dot.wsonly { background: var(--warn); }
-.dot.connected { background: var(--active); }
+.dot.connected { background: var(--ok); }
 .icon {
   height: 16px;
   min-width: 20px;
@@ -89,11 +94,11 @@ button:disabled { cursor: default; color: var(--dim); }
 .preset .lbl { font-size: clamp(12px, 5vmin, 22px); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
 .preset .sub { font-size: 8px; font-weight: 400; color: var(--dim); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 0 2px; }
 .preset.online { color: var(--online); }
-.preset.calling { background: var(--calling); border-color: var(--calling); color: #fff; }
-.preset.active { background: var(--active); border-color: var(--active); color: #fff; }
+.preset.calling { background: var(--calling); border-color: var(--calling); color: #000; }
+.preset.active { background: var(--active); border-color: var(--active); color: #000; }
 .preset.ring { animation: blink-ring .5s steps(1) infinite; color: #000; }
 .preset.ring.prio { animation-name: blink-prio; color: #fff; }
-.preset.rej { background: var(--warn); border-color: var(--warn); color: #000; }
+.preset.rej { background: #4d4d4d; border-color: var(--prio); color: var(--prio); }
 .preset.calling .sub, .preset.active .sub, .preset.ring .sub, .preset.rej .sub { color: inherit; opacity: .75; }
 .preset.empty { visibility: hidden; }
 
@@ -101,7 +106,8 @@ button:disabled { cursor: default; color: var(--dim); }
 .primary { flex: 1; min-width: 0; font-size: clamp(12px, 4.5vmin, 18px); letter-spacing: .4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
 .primary.answer { background: var(--ring); border-color: var(--ring); color: #000; animation: blink-ring .5s steps(1) infinite; }
 .primary.answer.prio { animation-name: blink-prio; color: #fff; }
-.primary.end { background: var(--prio); border-color: var(--prio); color: #fff; }
+.primary.end { background: var(--active); border-color: var(--active); color: #000; }
+.primary.end.calling { background: var(--calling); border-color: var(--calling); }
 .secondary { width: 44px; flex: none; font-size: 11px; }
 .primary { display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
 .primary .act, .primary .who { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -266,7 +272,7 @@ body.folderwin .fwrap { height: 100%; }
 .check { display: flex; align-items: center; gap: 6px; }
 .cfgButtons { display: flex; gap: 4px; }
 .cfgButtons button { height: 22px; padding: 0 10px; }
-.cfgButtons .ok { background: var(--active); border-color: var(--active); color: #fff; }
+.cfgButtons .ok { background: var(--ok); border-color: var(--ok); color: #fff; }
 #log {
   margin: 0;
   height: 150px;
