@@ -47,10 +47,12 @@
     <tr><td><code>online(…)</code></td><td>the station is online (anyone)</td><td><code>online(EPKK_TMA_*)</code></td></tr>
     <tr><td><code>posonline(…)</code></td><td>the callsign is logged in (anyone)</td><td><code>posonline(EPKK_APP)</code></td></tr>
     <tr><td><code>cid(…)</code></td><td>my VATSIM CID matches</td><td><code>cid(1234567)</code></td></tr>
+    <tr><td><code>same(…)</code></td><td>all these stations are online and covered by one controller</td><td><code>same(EPKK_TMA_W, EPKK_TMA_E)</code></td></tr>
+    <tr><td><code>ownedby(S, …)</code></td><td>station S is covered by one of these positions</td><td><code>ownedby(EPWA_TMA_N, *_CTR)</code></td></tr>
     <tr><td><code>connected</code></td><td>connected to the vacs network</td><td><code>not connected</code></td></tr>
     <tr><td><code>true</code> / <code>false</code></td><td>always / never</td><td></td></tr>
   </table>
-  <p>Several IDs in one function mean <b>any of them</b>: <code>pos(EPWA_APP, EPKK_APP)</code>. <code>*</code> matches any text, <code>?</code> one character. Case does not matter.</p>
+  <p>Several IDs in one function mean <b>any of them</b>: <code>pos(EPWA_APP, EPKK_APP)</code>. <code>*</code> matches any text, <code>?</code> one character. Case does not matter. Exceptions: <code>same()</code> needs <b>all</b> its stations covered by one controller, and <code>ownedby(S, …)</code> takes a station first, then positions. Who covers a station is worked out from the vacs-data top-down chains bundled with vacs mini (Polish stations only).</p>
 
   <h2>Logic gates</h2>
   <table>

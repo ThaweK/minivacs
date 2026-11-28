@@ -23,6 +23,9 @@
   const SEP_H = 7;                   // keep in sync with .fsep in style.css
   const SEP_TEXT_H = 14;             // keep in sync with .fsep.text in style.css
   const LIST_LIMITS = CFG.LIST_LIMITS;
+  const SEARCH = 'search';           // S.openFolder value while the station search list is open
+  const SEARCH_H = 22;               // search field + gap, keep in sync with .fsearch in style.css
+  const SEARCH_MAX = 60;             // rows shown in the search list
 
   const SUBSCRIBE = [
     'signaling:connected', 'signaling:disconnected', 'signaling:reconnecting',
@@ -122,7 +125,10 @@
     clients: [],
     calls: new Map(),      // callId -> call
     flash: new Map(),      // party key -> until (ms)
-    openFolder: null,      // index (in the active layout) of the preset whose folder list is open
+    openFolder: null,      // index (in the active layout) of the preset whose folder list is open, or SEARCH
+    searchQ: '',           // text in the station search list
+    searchFocus: 0,        // bumped on every open, so the list focuses its field once
+    searchSet: 0,          // bumped when the main window changes the search text (the view then takes it)
     layoutName: null,      // active layout at the last render
     status: '',
     statusErr: false,
@@ -136,14 +142,21 @@
   // ---- conditions and layouts (see cond.js / config.js)
   function condCtx() {
     const client = S.session && S.session.client;
+    const ds = window.VACS_IDS || {};
+    const me = up(client && client.positionId);
+    const own = S.stations.filter((s) => s.own).map((s) => up(s.id));
+    const stations = S.stations.map((s) => up(s.id));
+    const positions = S.clients.map((c) => up(c.positionId)).filter(Boolean);
     return {
       connected: S.conn === 'connected',
-      pos: up(client && client.positionId),
+      pos: me,
       profile: up(S.session && S.session.profile && S.session.profile.id),
       cid: up(S.clientId),
-      own: S.stations.filter((s) => s.own).map((s) => up(s.id)),
-      stations: S.stations.map((s) => up(s.id)),
-      positions: S.clients.map((c) => up(c.positionId)).filter(Boolean),
+      own,
+      stations,
+      positions,
+      knownStations: ds.stations || [],
+      owner: COND.makeOwner({ chains: ds.chains, parents: ds.parents, positions: me ? positions.concat([me]) : positions, me, own, online: stations }),
     };
   }
 
@@ -654,11 +667,57 @@
     activate(p, prio);
   }
 
-  const openFolderPreset = () => (S.openFolder == null ? null : curPresets()[S.openFolder] || null);
+  const openFolderPreset = () => {
+    if (S.openFolder === SEARCH) return searchPreset();
+    return S.openFolder == null ? null : curPresets()[S.openFolder] || null;
+  };
+
+  // ---- station search: every station vacs reports online (except my own), matched on ID and profile key label
+  function searchPreset() {
+    const words = up(S.searchQ).split(/\s+/).filter(Boolean);
+    const labels = profileStations();
+    const hits = [];
+    S.stations.forEach((st) => {
+      if (st.own) return;
+      const id = up(st.id);
+      const label = up(labels.get(id) || '');
+      const hay = `${id} ${label}`;
+      if (!words.every((w) => hay.includes(w))) return;
+      const w0 = words[0] || '';
+      const rank = !w0 ? 0 : (id === w0 ? 0 : id.startsWith(w0) || id.slice(2).startsWith(w0) || id.includes('_' + w0) ? 1 : label.startsWith(w0) ? 2 : 3);
+      hits.push({ rank, entry: { kind: 'station', id, label: label || id, when: '' } });
+    });
+    hits.sort((a, b) => (a.rank - b.rank) || a.entry.id.localeCompare(b.entry.id));
+    return { label: 'SEARCH', kind: 'folder', id: '', when: '', search: true, entries: hits.slice(0, SEARCH_MAX).map((h) => h.entry) };
+  }
+
+  let searchShown = []; // rows of the search list as last sent to the view
+
+  function openSearch() {
+    if (S.openFolder === SEARCH) { closeFolder(); return; }
+    S.searchQ = '';
+    S.searchFocus++;
+    S.searchSet++;
+    openFolder(SEARCH);
+  }
+
+  // Search list already open: put the cursor back into its field.
+  async function focusSearch() {
+    S.searchFocus++;
+    syncFolder();
+    const fw = await getFolderWin();
+    if (fw && fw.setFocus) fw.setFocus().catch(() => {});
+  }
+
+  function onSearchInput(q) {
+    S.searchQ = String(q || '');
+    syncFolder();
+  }
 
   // idx = index in the folder payload (visible entries, separators included).
   function onEntryClick(idx, prio) {
-    const e = visibleEntriesOf(openFolderPreset())[idx];
+    // search: use the rows the list is showing (the station list may have changed since)
+    const e = (S.openFolder === SEARCH ? searchShown : visibleEntriesOf(openFolderPreset()))[idx];
     if (!e || e.kind === 'sep') return;
     if (activate(e, prio) && settings.list.closeOnDial) closeFolder();
   }
@@ -721,15 +780,22 @@
   function folderPayload() {
     const f = openFolderPreset();
     if (!f) return null;
-    return {
-      title: f.label || 'Folder',
+    const out = {
+      title: f.search ? `SEARCH · ${f.entries.length >= SEARCH_MAX ? SEARCH_MAX + '+' : f.entries.length}` : (f.label || 'Folder'),
       rowHeight: settings.list.rowHeight,
       entries: visibleEntriesOf(f).map((e) => {
         if (e.kind === 'sep') return { sep: true, label: e.label };
         const st = presetState(e);
-        return { label: e.label || e.id, sub: st.sub || (settings.showIds && e.label ? e.id : ''), cls: st.cls };
+        // search rows always show the station ID next to its profile label
+        const idSub = (f.search || settings.showIds) && e.label && e.label !== e.id ? e.id : '';
+        return { label: e.label || e.id, sub: st.sub || idSub, cls: st.cls };
       }),
     };
+    if (f.search) {
+      out.search = { q: S.searchQ, set: S.searchSet, focus: S.searchFocus };
+      searchShown = f.entries;
+    }
+    return out;
   }
 
   function render() {
@@ -742,8 +808,8 @@
     // Layout switched (login changed) or the open folder got hidden by its condition: close the list.
     if (S.layoutName !== layout.name) {
       S.layoutName = layout.name;
-      if (S.openFolder != null) dropFolder();
-    } else if (S.openFolder != null && !used.some((x) => x.i === S.openFolder)) {
+      if (S.openFolder != null && S.openFolder !== SEARCH) dropFolder();
+    } else if (S.openFolder != null && S.openFolder !== SEARCH && !used.some((x) => x.i === S.openFolder)) {
       dropFolder();
     }
     const pos = S.session && S.session.client && (S.session.client.positionId || S.session.client.displayName);
@@ -791,6 +857,7 @@
 
     // actions
     const prim = $('btnPrimary');
+    $('btnSearch').classList.toggle('open', S.openFolder === SEARCH);
     const sec = $('btnSecondary');
     const ring = ringingCalls();
     const cur = currentCall();
@@ -879,6 +946,7 @@
   // payload entries -> window height; the list part is capped at maxRows station rows and scrolls beyond.
   function folderHeight(entries) {
     const L = settings.list;
+    if (S.openFolder === SEARCH) return FOLDER_HEAD_H + SEARCH_H + 10 + L.maxRows * L.rowHeight + (L.maxRows - 1) * FOLDER_GAP;
     const items = entries.length ? entries : [{}];
     const content = items.reduce((h, e) => h + (e.sep ? (e.label ? SEP_TEXT_H : SEP_H) : L.rowHeight), 0)
       + (items.length - 1) * FOLDER_GAP;
@@ -938,6 +1006,7 @@
     try {
       await placeFolder();
       await fw.show();
+      if (i === SEARCH && fw.setFocus) await fw.setFocus();
     } catch (e) {
       const msg = `folder list: ${(e && e.message) || e}`;
       log('!', msg);
@@ -953,10 +1022,12 @@
 
   async function closeFolder() {
     if (S.openFolder == null) return;
+    const wasSearch = S.openFolder === SEARCH;
     S.openFolder = null;
     render();
     const fw = await getFolderWin();
     if (fw) { try { await fw.hide(); } catch (_) { /* ignore */ } }
+    if (wasSearch && appWin && appWin.setFocus) appWin.setFocus().catch(() => {});
   }
 
   function toggleFolder(i) {
@@ -977,7 +1048,7 @@
     panel.style.width = Math.min(L.width, window.innerWidth) + 'px';
     panel.style.height = Math.min(folderHeight(payload.entries), window.innerHeight - 22) + 'px';
     panel.classList.toggle('left', L.side === 'left');
-    window.FolderView.render(panel, payload, onEntryClick, closeFolder);
+    window.FolderView.render(panel, payload, onEntryClick, closeFolder, onSearchInput);
   }
 
   // ------------------------------------------------------------------ settings view
@@ -1475,6 +1546,7 @@
 
   // ------------------------------------------------------------------ wiring
   $('btnPrimary').onclick = onPrimary;
+  $('btnSearch').onclick = openSearch;
   $('btnSecondary').onclick = onSecondary;
   $('btnCfg').onclick = () => ($('cfg').hidden ? openCfg() : closeCfg());
   // Restore the panel size first so the saved geometry is the panel's, not the settings view's.
@@ -1571,7 +1643,20 @@
 
   document.addEventListener('keydown', (e) => {
     if (!$('cfg').hidden) { if (e.key === 'Escape') closeCfg(); return; }
-    if (e.target instanceof HTMLTextAreaElement) return;
+    if (e.target instanceof HTMLTextAreaElement || e.target instanceof HTMLInputElement) return;
+    if (e.key === '/' || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'f')) {
+      e.preventDefault();
+      if (S.openFolder === SEARCH) focusSearch(); else openSearch();
+      return;
+    }
+    // Search list open but focus still here (typed right after "/"): forward the text to the list.
+    if (S.openFolder === SEARCH && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key.length === 1 || e.key === 'Backspace')) {
+      e.preventDefault();
+      S.searchQ = e.key === 'Backspace' ? S.searchQ.slice(0, -1) : S.searchQ + e.key;
+      S.searchSet++;
+      syncFolder();
+      return;
+    }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onPrimary(); return; }
     if (e.key === 'Escape') {
       if (S.openFolder != null) closeFolder(); else onSecondary();
@@ -1588,6 +1673,7 @@
   if (appWin && EventApi) {
     EventApi.listen('folder:click', (ev) => onEntryClick(ev.payload && ev.payload.idx, !!(ev.payload && ev.payload.prio)));
     EventApi.listen('folder:close', () => closeFolder());
+    EventApi.listen('folder:search', (ev) => onSearchInput(ev.payload && ev.payload.q));
     EventApi.listen('folder:ready', () => syncFolder());
     if (appWin.onMoved) appWin.onMoved(() => { placeFolder(); scheduleGeomSave(); });
     if (appWin.onResized) appWin.onResized(() => { placeFolder(); scheduleGeomSave(); });

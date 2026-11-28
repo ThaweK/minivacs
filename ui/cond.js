@@ -11,6 +11,9 @@
 //   online(...)     a station that is online (anyone)       online(EPKK_TMA_*)
 //   posonline(...)  a position that is logged in (anyone)   posonline(EPKK_APP)
 //   cid(...)        my VATSIM CID                           cid(1234567)
+//   same(...)       all these stations are online and owned by the same position (one controller covers
+//                   them all)                               same(EPKK_TMA_W, EPKK_TMA_E)
+//   ownedby(S, ...) station S is owned by one of the positions  ownedby(EPWA_TMA_N, *_CTR)
 //   connected       connected to the vacs network
 //   true / false
 // Empty condition = always true.
@@ -24,11 +27,57 @@ window.VacsCond = (() => {
     online: (c, a) => c.stations.some((s) => a.some((g) => match(g, s))),
     posonline: (c, a) => c.positions.some((p) => a.some((g) => match(g, p))),
     cid: (c, a) => a.some((g) => match(g, c.cid)),
+    same: (c, a) => {
+      if (!c.owner) return false;
+      const ids = expand(c, a);
+      if (!ids.length) return false;
+      const o = c.owner(ids[0]);
+      return !!o && ids.every((id) => c.owner(id) === o);
+    },
+    ownedby: (c, a) => {
+      if (!c.owner || a.length < 2) return false;
+      return expand(c, a.slice(0, 1)).some((id) => {
+        const o = c.owner(id);
+        return !!o && a.slice(1).some((g) => match(g, o));
+      });
+    },
     connected: (c) => !!c.connected,
     true: () => true,
     false: () => false,
   };
   const NO_ARGS = new Set(['connected', 'true', 'false']);
+  // Station arguments of same() / ownedby(): plain IDs, or wildcards matched against the known stations.
+  function expand(c, args) {
+    const out = [];
+    args.forEach((g) => {
+      if (!/[*?]/.test(g)) { out.push(g); return; }
+      (c.knownStations || []).forEach((id) => { if (match(g, id) && !out.includes(id)) out.push(id); });
+    });
+    return out;
+  }
+
+  // Who owns a station: vacs only says which stations are online and which are mine, so the owner is
+  // worked out from the station's top-down chain (vacs-data controlled_by, then the parent station):
+  // the first position in it that is logged in. Returns owner(id) -> position ID or null.
+  function makeOwner({ chains, parents, positions, me, own, online }) {
+    const pos = new Set(positions);
+    const mine = new Set(own);
+    const on = new Set(online);
+    const memo = new Map();
+    const owner = (id, depth = 0) => {
+      if (memo.has(id)) return memo.get(id);
+      let o = null;
+      if (mine.has(id) && me) o = me;
+      else if (on.has(id) && depth < 8) {
+        const chain = chains && chains[id];
+        o = (chain && chain.find((p) => pos.has(p))) || null;
+        if (!o && parents && parents[id]) o = owner(parents[id], depth + 1);
+      }
+      memo.set(id, o);
+      return o;
+    };
+    return owner;
+  }
   const OPS = { or: ['or', '||', '|'], and: ['and', '&&', '&'], not: ['not', '!'] };
 
   const reCache = new Map();
@@ -107,7 +156,7 @@ window.VacsCond = (() => {
       }
       const name = t.toLowerCase();
       const fn = FUNCS[name];
-      if (!fn) throw new Error(`unknown "${t}" (use pos, profile, covers, online, posonline, cid, connected)`);
+      if (!fn) throw new Error(`unknown "${t}" (use pos, profile, covers, online, posonline, cid, same, ownedby, connected)`);
       const args = [];
       if (peek() === '(') {
         p++;
@@ -121,6 +170,7 @@ window.VacsCond = (() => {
         }
       }
       if (!NO_ARGS.has(name) && !args.length) throw new Error(`${name}() needs at least one ID`);
+      if (name === 'ownedby' && args.length < 2) throw new Error('ownedby() needs a station and a position, e.g. ownedby(EPWA_TMA, *_APP)');
       return (c) => fn(c, args);
     }
 
@@ -146,5 +196,6 @@ window.VacsCond = (() => {
     test(src, ctx) { const r = get(src); return r.fn ? r.fn(ctx) : false; },
     error(src) { return get(src).error || null; },
     match,
+    makeOwner,
   };
 })();

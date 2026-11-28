@@ -29,199 +29,424 @@
           "when": "",
           "entries": [
             {
-              "kind": "sep",
-              "label": "LOW",
-              "when": ""
+              "kind": "station",
+              "id": "EPWWB_LOW",
+              "label": "B LM",
+              "when": "same(EPWWB_LOW) and same(EPWWB_LOW, EPWWB_MID) and not same(EPWWB_LOW, EPWWB_HIGH) and ((not covers(EPWWB_LOW) and covers(EPWWD_LOW, EPWWF_LOW, EPWWG_LOW, EPWWB_MID)) or (not covers(EPWWB_MID) and covers(EPWWD_MID, EPWWF_MID, EPWWG_MID, EPWWB_LOW, EPWWB_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_LOW",
+              "label": "B LH",
+              "when": "same(EPWWB_LOW) and same(EPWWB_LOW, EPWWB_HIGH) and not same(EPWWB_LOW, EPWWB_MID) and ((not covers(EPWWB_LOW) and covers(EPWWD_LOW, EPWWF_LOW, EPWWG_LOW, EPWWB_MID)) or (not covers(EPWWB_HIGH) and covers(EPWWD_HIGH, EPWWF_HIGH, EPWWG_HIGH, EPWWB_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_LOW",
+              "label": "B LMH",
+              "when": "same(EPWWB_LOW) and same(EPWWB_LOW, EPWWB_MID, EPWWB_HIGH) and ((not covers(EPWWB_LOW) and covers(EPWWD_LOW, EPWWF_LOW, EPWWG_LOW, EPWWB_MID)) or (not covers(EPWWB_MID) and covers(EPWWD_MID, EPWWF_MID, EPWWG_MID, EPWWB_LOW, EPWWB_HIGH)) or (not covers(EPWWB_HIGH) and covers(EPWWD_HIGH, EPWWF_HIGH, EPWWG_HIGH, EPWWB_MID)))"
             },
             {
               "kind": "station",
               "id": "EPWWB_LOW",
               "label": "B L",
-              "when": "not covers(EPWWB_LOW) and covers(EPWWD_LOW, EPWWF_LOW, EPWWG_LOW, EPWWB_MID)"
+              "when": "same(EPWWB_LOW) and not (same(EPWWB_LOW, EPWWB_MID) and not same(EPWWB_LOW, EPWWB_HIGH)) and not (same(EPWWB_LOW, EPWWB_HIGH) and not same(EPWWB_LOW, EPWWB_MID)) and not (same(EPWWB_LOW, EPWWB_MID, EPWWB_HIGH)) and (not covers(EPWWB_LOW) and covers(EPWWD_LOW, EPWWF_LOW, EPWWG_LOW, EPWWB_MID))"
             },
             {
               "kind": "station",
-              "id": "EPWWC_LOW",
-              "label": "C L",
-              "when": "not covers(EPWWC_LOW) and covers(EPWWG_LOW, EPWWJ_LOW, EPWWT_LOW, EPWWE_LOW, EPWWD_LOW, EPWWC_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWD_LOW",
-              "label": "D L",
-              "when": "not covers(EPWWD_LOW) and covers(EPWWT_LOW, EPWWB_LOW, EPWWC_LOW, EPWWG_LOW, EPWWD_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWE_LOW",
-              "label": "E L",
-              "when": "not covers(EPWWE_LOW) and covers(EPWWN_LOW, EPWWR_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWG_LOW, EPWWE_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWF_LOW",
-              "label": "F L",
-              "when": "not covers(EPWWF_LOW) and covers(EPWWG_LOW, EPWWB_LOW, EPWWF_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWG_LOW",
-              "label": "G L",
-              "when": "not covers(EPWWG_LOW) and covers(EPWWC_LOW, EPWWF_LOW, EPWWN_LOW, EPWWB_LOW, EPWWD_LOW, EPWWE_LOW, EPWWG_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWJ_LOW",
-              "label": "J L",
-              "when": "not covers(EPWWJ_LOW) and covers(EPWWR_LOW, EPWWC_LOW, EPWWE_LOW, EPWWT_LOW, EPWWJ_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWN_LOW",
-              "label": "N L",
-              "when": "not covers(EPWWN_LOW) and covers(EPWWE_LOW, EPWWG_LOW, EPWWN_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWR_LOW",
-              "label": "R L",
-              "when": "not covers(EPWWR_LOW) and covers(EPWWE_LOW, EPWWJ_LOW, EPWWR_MID)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWT_LOW",
-              "label": "T L",
-              "when": "not covers(EPWWT_LOW) and covers(EPWWD_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWT_MID)"
-            },
-            {
-              "kind": "sep",
-              "label": "MID",
-              "when": ""
+              "id": "EPWWB_MID",
+              "label": "B MH",
+              "when": "same(EPWWB_MID) and not same(EPWWB_LOW, EPWWB_MID) and same(EPWWB_MID, EPWWB_HIGH) and ((not covers(EPWWB_MID) and covers(EPWWD_MID, EPWWF_MID, EPWWG_MID, EPWWB_LOW, EPWWB_HIGH)) or (not covers(EPWWB_HIGH) and covers(EPWWD_HIGH, EPWWF_HIGH, EPWWG_HIGH, EPWWB_MID)))"
             },
             {
               "kind": "station",
               "id": "EPWWB_MID",
               "label": "B M",
-              "when": "not covers(EPWWB_MID) and covers(EPWWD_MID, EPWWF_MID, EPWWG_MID, EPWWB_LOW, EPWWB_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWC_MID",
-              "label": "C M",
-              "when": "not covers(EPWWC_MID) and covers(EPWWG_MID, EPWWJ_MID, EPWWT_MID, EPWWE_MID, EPWWD_MID, EPWWC_LOW, EPWWC_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWD_MID",
-              "label": "D M",
-              "when": "not covers(EPWWD_MID) and covers(EPWWT_MID, EPWWB_MID, EPWWC_MID, EPWWG_MID, EPWWD_LOW, EPWWD_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWE_MID",
-              "label": "E M",
-              "when": "not covers(EPWWE_MID) and covers(EPWWN_MID, EPWWR_MID, EPWWC_MID, EPWWJ_MID, EPWWG_MID, EPWWE_LOW, EPWWE_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWF_MID",
-              "label": "F M",
-              "when": "not covers(EPWWF_MID) and covers(EPWWG_MID, EPWWB_MID, EPWWF_LOW, EPWWF_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWG_MID",
-              "label": "G M",
-              "when": "not covers(EPWWG_MID) and covers(EPWWC_MID, EPWWF_MID, EPWWN_MID, EPWWB_MID, EPWWD_MID, EPWWE_MID, EPWWG_LOW, EPWWG_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWJ_MID",
-              "label": "J M",
-              "when": "not covers(EPWWJ_MID) and covers(EPWWR_MID, EPWWC_MID, EPWWE_MID, EPWWT_MID, EPWWJ_LOW, EPWWJ_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWN_MID",
-              "label": "N M",
-              "when": "not covers(EPWWN_MID) and covers(EPWWE_MID, EPWWG_MID, EPWWN_LOW, EPWWN_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWR_MID",
-              "label": "R M",
-              "when": "not covers(EPWWR_MID) and covers(EPWWE_MID, EPWWJ_MID, EPWWR_LOW, EPWWR_HIGH)"
-            },
-            {
-              "kind": "station",
-              "id": "EPWWT_MID",
-              "label": "T M",
-              "when": "not covers(EPWWT_MID) and covers(EPWWD_MID, EPWWC_MID, EPWWJ_MID, EPWWT_LOW, EPWWT_HIGH)"
-            },
-            {
-              "kind": "sep",
-              "label": "HIGH",
-              "when": ""
+              "when": "same(EPWWB_MID) and not same(EPWWB_LOW, EPWWB_MID) and not (same(EPWWB_MID, EPWWB_HIGH)) and (not covers(EPWWB_MID) and covers(EPWWD_MID, EPWWF_MID, EPWWG_MID, EPWWB_LOW, EPWWB_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWB_HIGH",
               "label": "B H",
-              "when": "not covers(EPWWB_HIGH) and covers(EPWWD_HIGH, EPWWF_HIGH, EPWWG_HIGH, EPWWB_MID)"
+              "when": "same(EPWWB_HIGH) and not same(EPWWB_LOW, EPWWB_HIGH) and not same(EPWWB_MID, EPWWB_HIGH) and (not covers(EPWWB_HIGH) and covers(EPWWD_HIGH, EPWWF_HIGH, EPWWG_HIGH, EPWWB_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C LM",
+              "when": "same(EPWWC_LOW) and same(EPWWC_LOW, EPWWC_MID) and not same(EPWWC_LOW, EPWWC_HIGH) and ((not covers(EPWWC_LOW) and covers(EPWWG_LOW, EPWWJ_LOW, EPWWT_LOW, EPWWE_LOW, EPWWD_LOW, EPWWC_MID)) or (not covers(EPWWC_MID) and covers(EPWWG_MID, EPWWJ_MID, EPWWT_MID, EPWWE_MID, EPWWD_MID, EPWWC_LOW, EPWWC_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C LH",
+              "when": "same(EPWWC_LOW) and same(EPWWC_LOW, EPWWC_HIGH) and not same(EPWWC_LOW, EPWWC_MID) and ((not covers(EPWWC_LOW) and covers(EPWWG_LOW, EPWWJ_LOW, EPWWT_LOW, EPWWE_LOW, EPWWD_LOW, EPWWC_MID)) or (not covers(EPWWC_HIGH) and covers(EPWWG_HIGH, EPWWJ_HIGH, EPWWT_HIGH, EPWWE_HIGH, EPWWD_HIGH, EPWWC_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C LMH",
+              "when": "same(EPWWC_LOW) and same(EPWWC_LOW, EPWWC_MID, EPWWC_HIGH) and ((not covers(EPWWC_LOW) and covers(EPWWG_LOW, EPWWJ_LOW, EPWWT_LOW, EPWWE_LOW, EPWWD_LOW, EPWWC_MID)) or (not covers(EPWWC_MID) and covers(EPWWG_MID, EPWWJ_MID, EPWWT_MID, EPWWE_MID, EPWWD_MID, EPWWC_LOW, EPWWC_HIGH)) or (not covers(EPWWC_HIGH) and covers(EPWWG_HIGH, EPWWJ_HIGH, EPWWT_HIGH, EPWWE_HIGH, EPWWD_HIGH, EPWWC_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": "same(EPWWC_LOW) and not (same(EPWWC_LOW, EPWWC_MID) and not same(EPWWC_LOW, EPWWC_HIGH)) and not (same(EPWWC_LOW, EPWWC_HIGH) and not same(EPWWC_LOW, EPWWC_MID)) and not (same(EPWWC_LOW, EPWWC_MID, EPWWC_HIGH)) and (not covers(EPWWC_LOW) and covers(EPWWG_LOW, EPWWJ_LOW, EPWWT_LOW, EPWWE_LOW, EPWWD_LOW, EPWWC_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_MID",
+              "label": "C MH",
+              "when": "same(EPWWC_MID) and not same(EPWWC_LOW, EPWWC_MID) and same(EPWWC_MID, EPWWC_HIGH) and ((not covers(EPWWC_MID) and covers(EPWWG_MID, EPWWJ_MID, EPWWT_MID, EPWWE_MID, EPWWD_MID, EPWWC_LOW, EPWWC_HIGH)) or (not covers(EPWWC_HIGH) and covers(EPWWG_HIGH, EPWWJ_HIGH, EPWWT_HIGH, EPWWE_HIGH, EPWWD_HIGH, EPWWC_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_MID",
+              "label": "C M",
+              "when": "same(EPWWC_MID) and not same(EPWWC_LOW, EPWWC_MID) and not (same(EPWWC_MID, EPWWC_HIGH)) and (not covers(EPWWC_MID) and covers(EPWWG_MID, EPWWJ_MID, EPWWT_MID, EPWWE_MID, EPWWD_MID, EPWWC_LOW, EPWWC_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWC_HIGH",
               "label": "C H",
-              "when": "not covers(EPWWC_HIGH) and covers(EPWWG_HIGH, EPWWJ_HIGH, EPWWT_HIGH, EPWWE_HIGH, EPWWD_HIGH, EPWWC_MID)"
+              "when": "same(EPWWC_HIGH) and not same(EPWWC_LOW, EPWWC_HIGH) and not same(EPWWC_MID, EPWWC_HIGH) and (not covers(EPWWC_HIGH) and covers(EPWWG_HIGH, EPWWJ_HIGH, EPWWT_HIGH, EPWWE_HIGH, EPWWD_HIGH, EPWWC_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_LOW",
+              "label": "D LM",
+              "when": "same(EPWWD_LOW) and same(EPWWD_LOW, EPWWD_MID) and not same(EPWWD_LOW, EPWWD_HIGH) and ((not covers(EPWWD_LOW) and covers(EPWWT_LOW, EPWWB_LOW, EPWWC_LOW, EPWWG_LOW, EPWWD_MID)) or (not covers(EPWWD_MID) and covers(EPWWT_MID, EPWWB_MID, EPWWC_MID, EPWWG_MID, EPWWD_LOW, EPWWD_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_LOW",
+              "label": "D LH",
+              "when": "same(EPWWD_LOW) and same(EPWWD_LOW, EPWWD_HIGH) and not same(EPWWD_LOW, EPWWD_MID) and ((not covers(EPWWD_LOW) and covers(EPWWT_LOW, EPWWB_LOW, EPWWC_LOW, EPWWG_LOW, EPWWD_MID)) or (not covers(EPWWD_HIGH) and covers(EPWWT_HIGH, EPWWB_HIGH, EPWWC_HIGH, EPWWG_HIGH, EPWWD_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_LOW",
+              "label": "D LMH",
+              "when": "same(EPWWD_LOW) and same(EPWWD_LOW, EPWWD_MID, EPWWD_HIGH) and ((not covers(EPWWD_LOW) and covers(EPWWT_LOW, EPWWB_LOW, EPWWC_LOW, EPWWG_LOW, EPWWD_MID)) or (not covers(EPWWD_MID) and covers(EPWWT_MID, EPWWB_MID, EPWWC_MID, EPWWG_MID, EPWWD_LOW, EPWWD_HIGH)) or (not covers(EPWWD_HIGH) and covers(EPWWT_HIGH, EPWWB_HIGH, EPWWC_HIGH, EPWWG_HIGH, EPWWD_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_LOW",
+              "label": "D L",
+              "when": "same(EPWWD_LOW) and not (same(EPWWD_LOW, EPWWD_MID) and not same(EPWWD_LOW, EPWWD_HIGH)) and not (same(EPWWD_LOW, EPWWD_HIGH) and not same(EPWWD_LOW, EPWWD_MID)) and not (same(EPWWD_LOW, EPWWD_MID, EPWWD_HIGH)) and (not covers(EPWWD_LOW) and covers(EPWWT_LOW, EPWWB_LOW, EPWWC_LOW, EPWWG_LOW, EPWWD_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_MID",
+              "label": "D MH",
+              "when": "same(EPWWD_MID) and not same(EPWWD_LOW, EPWWD_MID) and same(EPWWD_MID, EPWWD_HIGH) and ((not covers(EPWWD_MID) and covers(EPWWT_MID, EPWWB_MID, EPWWC_MID, EPWWG_MID, EPWWD_LOW, EPWWD_HIGH)) or (not covers(EPWWD_HIGH) and covers(EPWWT_HIGH, EPWWB_HIGH, EPWWC_HIGH, EPWWG_HIGH, EPWWD_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_MID",
+              "label": "D M",
+              "when": "same(EPWWD_MID) and not same(EPWWD_LOW, EPWWD_MID) and not (same(EPWWD_MID, EPWWD_HIGH)) and (not covers(EPWWD_MID) and covers(EPWWT_MID, EPWWB_MID, EPWWC_MID, EPWWG_MID, EPWWD_LOW, EPWWD_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWD_HIGH",
               "label": "D H",
-              "when": "not covers(EPWWD_HIGH) and covers(EPWWT_HIGH, EPWWB_HIGH, EPWWC_HIGH, EPWWG_HIGH, EPWWD_MID)"
+              "when": "same(EPWWD_HIGH) and not same(EPWWD_LOW, EPWWD_HIGH) and not same(EPWWD_MID, EPWWD_HIGH) and (not covers(EPWWD_HIGH) and covers(EPWWT_HIGH, EPWWB_HIGH, EPWWC_HIGH, EPWWG_HIGH, EPWWD_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E LM",
+              "when": "same(EPWWE_LOW) and same(EPWWE_LOW, EPWWE_MID) and not same(EPWWE_LOW, EPWWE_HIGH) and ((not covers(EPWWE_LOW) and covers(EPWWN_LOW, EPWWR_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWG_LOW, EPWWE_MID)) or (not covers(EPWWE_MID) and covers(EPWWN_MID, EPWWR_MID, EPWWC_MID, EPWWJ_MID, EPWWG_MID, EPWWE_LOW, EPWWE_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E LH",
+              "when": "same(EPWWE_LOW) and same(EPWWE_LOW, EPWWE_HIGH) and not same(EPWWE_LOW, EPWWE_MID) and ((not covers(EPWWE_LOW) and covers(EPWWN_LOW, EPWWR_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWG_LOW, EPWWE_MID)) or (not covers(EPWWE_HIGH) and covers(EPWWN_HIGH, EPWWR_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWG_HIGH, EPWWE_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E LMH",
+              "when": "same(EPWWE_LOW) and same(EPWWE_LOW, EPWWE_MID, EPWWE_HIGH) and ((not covers(EPWWE_LOW) and covers(EPWWN_LOW, EPWWR_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWG_LOW, EPWWE_MID)) or (not covers(EPWWE_MID) and covers(EPWWN_MID, EPWWR_MID, EPWWC_MID, EPWWJ_MID, EPWWG_MID, EPWWE_LOW, EPWWE_HIGH)) or (not covers(EPWWE_HIGH) and covers(EPWWN_HIGH, EPWWR_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWG_HIGH, EPWWE_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E L",
+              "when": "same(EPWWE_LOW) and not (same(EPWWE_LOW, EPWWE_MID) and not same(EPWWE_LOW, EPWWE_HIGH)) and not (same(EPWWE_LOW, EPWWE_HIGH) and not same(EPWWE_LOW, EPWWE_MID)) and not (same(EPWWE_LOW, EPWWE_MID, EPWWE_HIGH)) and (not covers(EPWWE_LOW) and covers(EPWWN_LOW, EPWWR_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWG_LOW, EPWWE_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_MID",
+              "label": "E MH",
+              "when": "same(EPWWE_MID) and not same(EPWWE_LOW, EPWWE_MID) and same(EPWWE_MID, EPWWE_HIGH) and ((not covers(EPWWE_MID) and covers(EPWWN_MID, EPWWR_MID, EPWWC_MID, EPWWJ_MID, EPWWG_MID, EPWWE_LOW, EPWWE_HIGH)) or (not covers(EPWWE_HIGH) and covers(EPWWN_HIGH, EPWWR_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWG_HIGH, EPWWE_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_MID",
+              "label": "E M",
+              "when": "same(EPWWE_MID) and not same(EPWWE_LOW, EPWWE_MID) and not (same(EPWWE_MID, EPWWE_HIGH)) and (not covers(EPWWE_MID) and covers(EPWWN_MID, EPWWR_MID, EPWWC_MID, EPWWJ_MID, EPWWG_MID, EPWWE_LOW, EPWWE_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWE_HIGH",
               "label": "E H",
-              "when": "not covers(EPWWE_HIGH) and covers(EPWWN_HIGH, EPWWR_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWG_HIGH, EPWWE_MID)"
+              "when": "same(EPWWE_HIGH) and not same(EPWWE_LOW, EPWWE_HIGH) and not same(EPWWE_MID, EPWWE_HIGH) and (not covers(EPWWE_HIGH) and covers(EPWWN_HIGH, EPWWR_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWG_HIGH, EPWWE_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F LM",
+              "when": "same(EPWWF_LOW) and same(EPWWF_LOW, EPWWF_MID) and not same(EPWWF_LOW, EPWWF_HIGH) and ((not covers(EPWWF_LOW) and covers(EPWWG_LOW, EPWWB_LOW, EPWWF_MID)) or (not covers(EPWWF_MID) and covers(EPWWG_MID, EPWWB_MID, EPWWF_LOW, EPWWF_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F LH",
+              "when": "same(EPWWF_LOW) and same(EPWWF_LOW, EPWWF_HIGH) and not same(EPWWF_LOW, EPWWF_MID) and ((not covers(EPWWF_LOW) and covers(EPWWG_LOW, EPWWB_LOW, EPWWF_MID)) or (not covers(EPWWF_HIGH) and covers(EPWWG_HIGH, EPWWB_HIGH, EPWWF_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F LMH",
+              "when": "same(EPWWF_LOW) and same(EPWWF_LOW, EPWWF_MID, EPWWF_HIGH) and ((not covers(EPWWF_LOW) and covers(EPWWG_LOW, EPWWB_LOW, EPWWF_MID)) or (not covers(EPWWF_MID) and covers(EPWWG_MID, EPWWB_MID, EPWWF_LOW, EPWWF_HIGH)) or (not covers(EPWWF_HIGH) and covers(EPWWG_HIGH, EPWWB_HIGH, EPWWF_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F L",
+              "when": "same(EPWWF_LOW) and not (same(EPWWF_LOW, EPWWF_MID) and not same(EPWWF_LOW, EPWWF_HIGH)) and not (same(EPWWF_LOW, EPWWF_HIGH) and not same(EPWWF_LOW, EPWWF_MID)) and not (same(EPWWF_LOW, EPWWF_MID, EPWWF_HIGH)) and (not covers(EPWWF_LOW) and covers(EPWWG_LOW, EPWWB_LOW, EPWWF_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_MID",
+              "label": "F MH",
+              "when": "same(EPWWF_MID) and not same(EPWWF_LOW, EPWWF_MID) and same(EPWWF_MID, EPWWF_HIGH) and ((not covers(EPWWF_MID) and covers(EPWWG_MID, EPWWB_MID, EPWWF_LOW, EPWWF_HIGH)) or (not covers(EPWWF_HIGH) and covers(EPWWG_HIGH, EPWWB_HIGH, EPWWF_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_MID",
+              "label": "F M",
+              "when": "same(EPWWF_MID) and not same(EPWWF_LOW, EPWWF_MID) and not (same(EPWWF_MID, EPWWF_HIGH)) and (not covers(EPWWF_MID) and covers(EPWWG_MID, EPWWB_MID, EPWWF_LOW, EPWWF_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWF_HIGH",
               "label": "F H",
-              "when": "not covers(EPWWF_HIGH) and covers(EPWWG_HIGH, EPWWB_HIGH, EPWWF_MID)"
+              "when": "same(EPWWF_HIGH) and not same(EPWWF_LOW, EPWWF_HIGH) and not same(EPWWF_MID, EPWWF_HIGH) and (not covers(EPWWF_HIGH) and covers(EPWWG_HIGH, EPWWB_HIGH, EPWWF_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G LM",
+              "when": "same(EPWWG_LOW) and same(EPWWG_LOW, EPWWG_MID) and not same(EPWWG_LOW, EPWWG_HIGH) and ((not covers(EPWWG_LOW) and covers(EPWWC_LOW, EPWWF_LOW, EPWWN_LOW, EPWWB_LOW, EPWWD_LOW, EPWWE_LOW, EPWWG_MID)) or (not covers(EPWWG_MID) and covers(EPWWC_MID, EPWWF_MID, EPWWN_MID, EPWWB_MID, EPWWD_MID, EPWWE_MID, EPWWG_LOW, EPWWG_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G LH",
+              "when": "same(EPWWG_LOW) and same(EPWWG_LOW, EPWWG_HIGH) and not same(EPWWG_LOW, EPWWG_MID) and ((not covers(EPWWG_LOW) and covers(EPWWC_LOW, EPWWF_LOW, EPWWN_LOW, EPWWB_LOW, EPWWD_LOW, EPWWE_LOW, EPWWG_MID)) or (not covers(EPWWG_HIGH) and covers(EPWWC_HIGH, EPWWF_HIGH, EPWWN_HIGH, EPWWB_HIGH, EPWWD_HIGH, EPWWE_HIGH, EPWWG_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G LMH",
+              "when": "same(EPWWG_LOW) and same(EPWWG_LOW, EPWWG_MID, EPWWG_HIGH) and ((not covers(EPWWG_LOW) and covers(EPWWC_LOW, EPWWF_LOW, EPWWN_LOW, EPWWB_LOW, EPWWD_LOW, EPWWE_LOW, EPWWG_MID)) or (not covers(EPWWG_MID) and covers(EPWWC_MID, EPWWF_MID, EPWWN_MID, EPWWB_MID, EPWWD_MID, EPWWE_MID, EPWWG_LOW, EPWWG_HIGH)) or (not covers(EPWWG_HIGH) and covers(EPWWC_HIGH, EPWWF_HIGH, EPWWN_HIGH, EPWWB_HIGH, EPWWD_HIGH, EPWWE_HIGH, EPWWG_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": "same(EPWWG_LOW) and not (same(EPWWG_LOW, EPWWG_MID) and not same(EPWWG_LOW, EPWWG_HIGH)) and not (same(EPWWG_LOW, EPWWG_HIGH) and not same(EPWWG_LOW, EPWWG_MID)) and not (same(EPWWG_LOW, EPWWG_MID, EPWWG_HIGH)) and (not covers(EPWWG_LOW) and covers(EPWWC_LOW, EPWWF_LOW, EPWWN_LOW, EPWWB_LOW, EPWWD_LOW, EPWWE_LOW, EPWWG_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_MID",
+              "label": "G MH",
+              "when": "same(EPWWG_MID) and not same(EPWWG_LOW, EPWWG_MID) and same(EPWWG_MID, EPWWG_HIGH) and ((not covers(EPWWG_MID) and covers(EPWWC_MID, EPWWF_MID, EPWWN_MID, EPWWB_MID, EPWWD_MID, EPWWE_MID, EPWWG_LOW, EPWWG_HIGH)) or (not covers(EPWWG_HIGH) and covers(EPWWC_HIGH, EPWWF_HIGH, EPWWN_HIGH, EPWWB_HIGH, EPWWD_HIGH, EPWWE_HIGH, EPWWG_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_MID",
+              "label": "G M",
+              "when": "same(EPWWG_MID) and not same(EPWWG_LOW, EPWWG_MID) and not (same(EPWWG_MID, EPWWG_HIGH)) and (not covers(EPWWG_MID) and covers(EPWWC_MID, EPWWF_MID, EPWWN_MID, EPWWB_MID, EPWWD_MID, EPWWE_MID, EPWWG_LOW, EPWWG_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWG_HIGH",
               "label": "G H",
-              "when": "not covers(EPWWG_HIGH) and covers(EPWWC_HIGH, EPWWF_HIGH, EPWWN_HIGH, EPWWB_HIGH, EPWWD_HIGH, EPWWE_HIGH, EPWWG_MID)"
+              "when": "same(EPWWG_HIGH) and not same(EPWWG_LOW, EPWWG_HIGH) and not same(EPWWG_MID, EPWWG_HIGH) and (not covers(EPWWG_HIGH) and covers(EPWWC_HIGH, EPWWF_HIGH, EPWWN_HIGH, EPWWB_HIGH, EPWWD_HIGH, EPWWE_HIGH, EPWWG_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J LM",
+              "when": "same(EPWWJ_LOW) and same(EPWWJ_LOW, EPWWJ_MID) and not same(EPWWJ_LOW, EPWWJ_HIGH) and ((not covers(EPWWJ_LOW) and covers(EPWWR_LOW, EPWWC_LOW, EPWWE_LOW, EPWWT_LOW, EPWWJ_MID)) or (not covers(EPWWJ_MID) and covers(EPWWR_MID, EPWWC_MID, EPWWE_MID, EPWWT_MID, EPWWJ_LOW, EPWWJ_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J LH",
+              "when": "same(EPWWJ_LOW) and same(EPWWJ_LOW, EPWWJ_HIGH) and not same(EPWWJ_LOW, EPWWJ_MID) and ((not covers(EPWWJ_LOW) and covers(EPWWR_LOW, EPWWC_LOW, EPWWE_LOW, EPWWT_LOW, EPWWJ_MID)) or (not covers(EPWWJ_HIGH) and covers(EPWWR_HIGH, EPWWC_HIGH, EPWWE_HIGH, EPWWT_HIGH, EPWWJ_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J LMH",
+              "when": "same(EPWWJ_LOW) and same(EPWWJ_LOW, EPWWJ_MID, EPWWJ_HIGH) and ((not covers(EPWWJ_LOW) and covers(EPWWR_LOW, EPWWC_LOW, EPWWE_LOW, EPWWT_LOW, EPWWJ_MID)) or (not covers(EPWWJ_MID) and covers(EPWWR_MID, EPWWC_MID, EPWWE_MID, EPWWT_MID, EPWWJ_LOW, EPWWJ_HIGH)) or (not covers(EPWWJ_HIGH) and covers(EPWWR_HIGH, EPWWC_HIGH, EPWWE_HIGH, EPWWT_HIGH, EPWWJ_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J L",
+              "when": "same(EPWWJ_LOW) and not (same(EPWWJ_LOW, EPWWJ_MID) and not same(EPWWJ_LOW, EPWWJ_HIGH)) and not (same(EPWWJ_LOW, EPWWJ_HIGH) and not same(EPWWJ_LOW, EPWWJ_MID)) and not (same(EPWWJ_LOW, EPWWJ_MID, EPWWJ_HIGH)) and (not covers(EPWWJ_LOW) and covers(EPWWR_LOW, EPWWC_LOW, EPWWE_LOW, EPWWT_LOW, EPWWJ_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_MID",
+              "label": "J MH",
+              "when": "same(EPWWJ_MID) and not same(EPWWJ_LOW, EPWWJ_MID) and same(EPWWJ_MID, EPWWJ_HIGH) and ((not covers(EPWWJ_MID) and covers(EPWWR_MID, EPWWC_MID, EPWWE_MID, EPWWT_MID, EPWWJ_LOW, EPWWJ_HIGH)) or (not covers(EPWWJ_HIGH) and covers(EPWWR_HIGH, EPWWC_HIGH, EPWWE_HIGH, EPWWT_HIGH, EPWWJ_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_MID",
+              "label": "J M",
+              "when": "same(EPWWJ_MID) and not same(EPWWJ_LOW, EPWWJ_MID) and not (same(EPWWJ_MID, EPWWJ_HIGH)) and (not covers(EPWWJ_MID) and covers(EPWWR_MID, EPWWC_MID, EPWWE_MID, EPWWT_MID, EPWWJ_LOW, EPWWJ_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWJ_HIGH",
               "label": "J H",
-              "when": "not covers(EPWWJ_HIGH) and covers(EPWWR_HIGH, EPWWC_HIGH, EPWWE_HIGH, EPWWT_HIGH, EPWWJ_MID)"
+              "when": "same(EPWWJ_HIGH) and not same(EPWWJ_LOW, EPWWJ_HIGH) and not same(EPWWJ_MID, EPWWJ_HIGH) and (not covers(EPWWJ_HIGH) and covers(EPWWR_HIGH, EPWWC_HIGH, EPWWE_HIGH, EPWWT_HIGH, EPWWJ_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_LOW",
+              "label": "N LM",
+              "when": "same(EPWWN_LOW) and same(EPWWN_LOW, EPWWN_MID) and not same(EPWWN_LOW, EPWWN_HIGH) and ((not covers(EPWWN_LOW) and covers(EPWWE_LOW, EPWWG_LOW, EPWWN_MID)) or (not covers(EPWWN_MID) and covers(EPWWE_MID, EPWWG_MID, EPWWN_LOW, EPWWN_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_LOW",
+              "label": "N LH",
+              "when": "same(EPWWN_LOW) and same(EPWWN_LOW, EPWWN_HIGH) and not same(EPWWN_LOW, EPWWN_MID) and ((not covers(EPWWN_LOW) and covers(EPWWE_LOW, EPWWG_LOW, EPWWN_MID)) or (not covers(EPWWN_HIGH) and covers(EPWWE_HIGH, EPWWG_HIGH, EPWWN_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_LOW",
+              "label": "N LMH",
+              "when": "same(EPWWN_LOW) and same(EPWWN_LOW, EPWWN_MID, EPWWN_HIGH) and ((not covers(EPWWN_LOW) and covers(EPWWE_LOW, EPWWG_LOW, EPWWN_MID)) or (not covers(EPWWN_MID) and covers(EPWWE_MID, EPWWG_MID, EPWWN_LOW, EPWWN_HIGH)) or (not covers(EPWWN_HIGH) and covers(EPWWE_HIGH, EPWWG_HIGH, EPWWN_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_LOW",
+              "label": "N L",
+              "when": "same(EPWWN_LOW) and not (same(EPWWN_LOW, EPWWN_MID) and not same(EPWWN_LOW, EPWWN_HIGH)) and not (same(EPWWN_LOW, EPWWN_HIGH) and not same(EPWWN_LOW, EPWWN_MID)) and not (same(EPWWN_LOW, EPWWN_MID, EPWWN_HIGH)) and (not covers(EPWWN_LOW) and covers(EPWWE_LOW, EPWWG_LOW, EPWWN_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_MID",
+              "label": "N MH",
+              "when": "same(EPWWN_MID) and not same(EPWWN_LOW, EPWWN_MID) and same(EPWWN_MID, EPWWN_HIGH) and ((not covers(EPWWN_MID) and covers(EPWWE_MID, EPWWG_MID, EPWWN_LOW, EPWWN_HIGH)) or (not covers(EPWWN_HIGH) and covers(EPWWE_HIGH, EPWWG_HIGH, EPWWN_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_MID",
+              "label": "N M",
+              "when": "same(EPWWN_MID) and not same(EPWWN_LOW, EPWWN_MID) and not (same(EPWWN_MID, EPWWN_HIGH)) and (not covers(EPWWN_MID) and covers(EPWWE_MID, EPWWG_MID, EPWWN_LOW, EPWWN_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWN_HIGH",
               "label": "N H",
-              "when": "not covers(EPWWN_HIGH) and covers(EPWWE_HIGH, EPWWG_HIGH, EPWWN_MID)"
+              "when": "same(EPWWN_HIGH) and not same(EPWWN_LOW, EPWWN_HIGH) and not same(EPWWN_MID, EPWWN_HIGH) and (not covers(EPWWN_HIGH) and covers(EPWWE_HIGH, EPWWG_HIGH, EPWWN_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R LM",
+              "when": "same(EPWWR_LOW) and same(EPWWR_LOW, EPWWR_MID) and not same(EPWWR_LOW, EPWWR_HIGH) and ((not covers(EPWWR_LOW) and covers(EPWWE_LOW, EPWWJ_LOW, EPWWR_MID)) or (not covers(EPWWR_MID) and covers(EPWWE_MID, EPWWJ_MID, EPWWR_LOW, EPWWR_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R LH",
+              "when": "same(EPWWR_LOW) and same(EPWWR_LOW, EPWWR_HIGH) and not same(EPWWR_LOW, EPWWR_MID) and ((not covers(EPWWR_LOW) and covers(EPWWE_LOW, EPWWJ_LOW, EPWWR_MID)) or (not covers(EPWWR_HIGH) and covers(EPWWE_HIGH, EPWWJ_HIGH, EPWWR_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R LMH",
+              "when": "same(EPWWR_LOW) and same(EPWWR_LOW, EPWWR_MID, EPWWR_HIGH) and ((not covers(EPWWR_LOW) and covers(EPWWE_LOW, EPWWJ_LOW, EPWWR_MID)) or (not covers(EPWWR_MID) and covers(EPWWE_MID, EPWWJ_MID, EPWWR_LOW, EPWWR_HIGH)) or (not covers(EPWWR_HIGH) and covers(EPWWE_HIGH, EPWWJ_HIGH, EPWWR_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R L",
+              "when": "same(EPWWR_LOW) and not (same(EPWWR_LOW, EPWWR_MID) and not same(EPWWR_LOW, EPWWR_HIGH)) and not (same(EPWWR_LOW, EPWWR_HIGH) and not same(EPWWR_LOW, EPWWR_MID)) and not (same(EPWWR_LOW, EPWWR_MID, EPWWR_HIGH)) and (not covers(EPWWR_LOW) and covers(EPWWE_LOW, EPWWJ_LOW, EPWWR_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_MID",
+              "label": "R MH",
+              "when": "same(EPWWR_MID) and not same(EPWWR_LOW, EPWWR_MID) and same(EPWWR_MID, EPWWR_HIGH) and ((not covers(EPWWR_MID) and covers(EPWWE_MID, EPWWJ_MID, EPWWR_LOW, EPWWR_HIGH)) or (not covers(EPWWR_HIGH) and covers(EPWWE_HIGH, EPWWJ_HIGH, EPWWR_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_MID",
+              "label": "R M",
+              "when": "same(EPWWR_MID) and not same(EPWWR_LOW, EPWWR_MID) and not (same(EPWWR_MID, EPWWR_HIGH)) and (not covers(EPWWR_MID) and covers(EPWWE_MID, EPWWJ_MID, EPWWR_LOW, EPWWR_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWR_HIGH",
               "label": "R H",
-              "when": "not covers(EPWWR_HIGH) and covers(EPWWE_HIGH, EPWWJ_HIGH, EPWWR_MID)"
+              "when": "same(EPWWR_HIGH) and not same(EPWWR_LOW, EPWWR_HIGH) and not same(EPWWR_MID, EPWWR_HIGH) and (not covers(EPWWR_HIGH) and covers(EPWWE_HIGH, EPWWJ_HIGH, EPWWR_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T LM",
+              "when": "same(EPWWT_LOW) and same(EPWWT_LOW, EPWWT_MID) and not same(EPWWT_LOW, EPWWT_HIGH) and ((not covers(EPWWT_LOW) and covers(EPWWD_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWT_MID)) or (not covers(EPWWT_MID) and covers(EPWWD_MID, EPWWC_MID, EPWWJ_MID, EPWWT_LOW, EPWWT_HIGH)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T LH",
+              "when": "same(EPWWT_LOW) and same(EPWWT_LOW, EPWWT_HIGH) and not same(EPWWT_LOW, EPWWT_MID) and ((not covers(EPWWT_LOW) and covers(EPWWD_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWT_MID)) or (not covers(EPWWT_HIGH) and covers(EPWWD_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWT_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T LMH",
+              "when": "same(EPWWT_LOW) and same(EPWWT_LOW, EPWWT_MID, EPWWT_HIGH) and ((not covers(EPWWT_LOW) and covers(EPWWD_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWT_MID)) or (not covers(EPWWT_MID) and covers(EPWWD_MID, EPWWC_MID, EPWWJ_MID, EPWWT_LOW, EPWWT_HIGH)) or (not covers(EPWWT_HIGH) and covers(EPWWD_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWT_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T L",
+              "when": "same(EPWWT_LOW) and not (same(EPWWT_LOW, EPWWT_MID) and not same(EPWWT_LOW, EPWWT_HIGH)) and not (same(EPWWT_LOW, EPWWT_HIGH) and not same(EPWWT_LOW, EPWWT_MID)) and not (same(EPWWT_LOW, EPWWT_MID, EPWWT_HIGH)) and (not covers(EPWWT_LOW) and covers(EPWWD_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWT_MID))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_MID",
+              "label": "T MH",
+              "when": "same(EPWWT_MID) and not same(EPWWT_LOW, EPWWT_MID) and same(EPWWT_MID, EPWWT_HIGH) and ((not covers(EPWWT_MID) and covers(EPWWD_MID, EPWWC_MID, EPWWJ_MID, EPWWT_LOW, EPWWT_HIGH)) or (not covers(EPWWT_HIGH) and covers(EPWWD_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWT_MID)))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_MID",
+              "label": "T M",
+              "when": "same(EPWWT_MID) and not same(EPWWT_LOW, EPWWT_MID) and not (same(EPWWT_MID, EPWWT_HIGH)) and (not covers(EPWWT_MID) and covers(EPWWD_MID, EPWWC_MID, EPWWJ_MID, EPWWT_LOW, EPWWT_HIGH))"
             },
             {
               "kind": "station",
               "id": "EPWWT_HIGH",
               "label": "T H",
-              "when": "not covers(EPWWT_HIGH) and covers(EPWWD_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWT_MID)"
+              "when": "same(EPWWT_HIGH) and not same(EPWWT_LOW, EPWWT_HIGH) and not same(EPWWT_MID, EPWWT_HIGH) and (not covers(EPWWT_HIGH) and covers(EPWWD_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWT_MID))"
             }
           ]
         },
@@ -239,98 +464,122 @@
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
+              "label": "WA APP UP",
+              "when": "same(EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR) and covers(EPWWC_LOW, EPWWE_LOW, EPWWG_LOW, EPWWR_LOW, EPWWJ_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
               "label": "WA N APP",
-              "when": "not covers(EPWA_TMA_N) and covers(EPWWC_LOW, EPWWE_LOW, EPWWG_LOW) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR) and covers(EPWWC_LOW, EPWWE_LOW, EPWWG_LOW)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "WA S APP",
-              "when": "not covers(EPWA_TMA_S) and covers(EPWWC_LOW, EPWWE_LOW, EPWWR_LOW, EPWWJ_LOW) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR, *_TWR) and covers(EPWWC_LOW, EPWWE_LOW, EPWWR_LOW, EPWWJ_LOW)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_W",
               "label": "KK APP",
-              "when": "not covers(EPKK_TMA_W) and covers(EPWWJ_LOW, EPWWT_LOW) and posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR) and covers(EPWWJ_LOW, EPWWT_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR) and covers(EPWWJ_LOW, EPWWT_LOW, EPWWR_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK W APP",
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR) and covers(EPWWJ_LOW, EPWWT_LOW)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "KK E APP",
-              "when": "not covers(EPKK_TMA_E) and covers(EPWWJ_LOW) and posonline(EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR, *_TWR) and covers(EPWWJ_LOW)"
             },
             {
               "kind": "station",
               "id": "EPRZ_TMA",
               "label": "RZ APP",
-              "when": "not covers(EPRZ_TMA) and covers(EPWWR_LOW) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR, *_TWR) and covers(EPWWR_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO APP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR) and covers(EPWWD_LOW, EPWWG_LOW, EPWWC_LOW, EPWWT_LOW)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
               "label": "PO N APP",
-              "when": "not covers(EPPO_TMA_N) and covers(EPWWD_LOW, EPWWG_LOW, EPWWC_LOW) and posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR) and covers(EPWWD_LOW, EPWWG_LOW, EPWWC_LOW)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
               "label": "PO S APP",
-              "when": "not covers(EPPO_TMA_S) and covers(EPWWT_LOW) and posonline(EPPO_S_APP, EPPO_N_APP)"
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR, *_TWR) and covers(EPWWT_LOW)"
             },
             {
               "kind": "station",
               "id": "EPGD_UTMA",
               "label": "GD APP",
-              "when": "not covers(EPGD_UTMA) and covers(EPWWG_LOW, EPWWF_LOW, EPWWB_LOW) and posonline(EPGD_APP)"
+              "when": "same(EPGD_UTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR, *_TWR) and covers(EPWWG_LOW, EPWWF_LOW, EPWWB_LOW)"
             },
             {
               "kind": "station",
               "id": "EPLL_TMA",
               "label": "LL TMA",
-              "when": "not covers(EPLL_TMA) and covers(EPWWC_LOW) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR) and covers(EPWWC_LOW)"
             },
             {
               "kind": "station",
               "id": "EPRA_TMA",
               "label": "RA TMA",
-              "when": "not covers(EPRA_TMA) and covers(EPWWC_LOW, EPWWR_LOW, EPWWJ_LOW) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR) and covers(EPWWC_LOW, EPWWR_LOW, EPWWJ_LOW)"
             },
             {
               "kind": "station",
               "id": "EPLB_TMA",
               "label": "LB TMA",
-              "when": "not covers(EPLB_TMA) and covers(EPWWR_LOW) and posonline(EPLB_TWR)"
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR) and covers(EPWWR_LOW)"
             },
             {
               "kind": "station",
               "id": "EPBY_TMA",
               "label": "BY TMA",
-              "when": "not covers(EPBY_TMA) and covers(EPWWG_LOW) and posonline(EPBY_TWR, EPGD_APP)"
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR) and covers(EPWWG_LOW)"
             },
             {
               "kind": "station",
               "id": "EPZG_TMA",
               "label": "ZG TMA",
-              "when": "not covers(EPZG_TMA) and covers(EPWWD_LOW) and posonline(EPZG_TWR, EPPO_N_APP)"
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR) and covers(EPWWD_LOW)"
             },
             {
               "kind": "station",
               "id": "EPSC_TMA",
               "label": "SC TMA",
-              "when": "not covers(EPSC_TMA) and covers(EPWWB_LOW) and posonline(EPSC_TWR)"
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR) and covers(EPWWB_LOW)"
             },
             {
               "kind": "station",
               "id": "EPSY_TMA",
               "label": "SY TMA",
-              "when": "not covers(EPSY_TMA) and covers(EPWWN_LOW, EPWWG_LOW) and posonline(EPSY_TWR)"
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR) and covers(EPWWN_LOW, EPWWG_LOW)"
             },
             {
               "kind": "station",
               "id": "EPDE_MTMA",
               "label": "DE MTMA",
-              "when": "not covers(EPDE_MTMA) and covers(EPWWR_LOW, EPWWE_LOW) and posonline(EPDE_APP)"
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP) and covers(EPWWR_LOW, EPWWE_LOW)"
             },
             {
               "kind": "sep",
@@ -823,7 +1072,7 @@
           "label": "WA TWR",
           "kind": "station",
           "id": "EPWA_TWR",
-          "when": "covers(EPWA_DIR, EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S) and posonline(EPWA_TWR)"
+          "when": "covers(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR) and posonline(EPWA_TWR)"
         },
         {
           "label": "MO TWR",
@@ -844,28 +1093,76 @@
           "when": "covers(EPWA_TMA_S) and posonline(EPRA_TWR)"
         },
         {
-          "label": "FIN",
+          "label": "APP",
           "kind": "station",
-          "id": "EPWA_DIR",
-          "when": "posonline(EPWA_F_APP) and not pos(EPWA_F_APP)"
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR) and not covers(EPWA_TMA) and not ownedby(EPWA_TMA, *_CTR)"
         },
         {
           "label": "APP",
           "kind": "station",
           "id": "EPWA_TMA",
-          "when": "posonline(EPWA_APP) and not pos(EPWA_APP)"
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR) and not covers(EPWA_TMA) and not ownedby(EPWA_TMA, *_CTR)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR) and not covers(EPWA_TMA) and not ownedby(EPWA_TMA, *_CTR)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_S) and not covers(EPWA_TMA) and not ownedby(EPWA_TMA, *_CTR)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_DIR) and not covers(EPWA_TMA) and not ownedby(EPWA_TMA, *_CTR)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_S, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_N) and not covers(EPWA_TMA) and not ownedby(EPWA_TMA, *_CTR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_S)) and not (same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_S, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_N)) and not covers(EPWA_TMA) and not ownedby(EPWA_TMA, *_CTR)"
+        },
+        {
+          "label": "APP UP",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_DIR) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR)"
+        },
+        {
+          "label": "APP UP",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR)"
         },
         {
           "label": "APP N",
           "kind": "station",
           "id": "EPWA_TMA_N",
-          "when": "posonline(EPWA_N_APP) and not pos(EPWA_N_APP)"
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_DIR)) and not (same(EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR)"
         },
         {
           "label": "APP S",
           "kind": "station",
           "id": "EPWA_TMA_S",
-          "when": "posonline(EPWA_S_APP) and not pos(EPWA_S_APP)"
+          "when": "same(EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPWA_DIR",
+          "when": "same(EPWA_DIR) and not same(EPWA_TMA, EPWA_DIR) and not same(EPWA_TMA_N, EPWA_DIR) and not same(EPWA_TMA_S, EPWA_DIR) and not covers(EPWA_DIR) and not ownedby(EPWA_DIR, *_CTR)"
         },
         {
           "label": "ACC C",
@@ -883,7 +1180,7 @@
               "kind": "station",
               "id": "EPWWE_LOW",
               "label": "E L",
-              "when": "covers(EPWA_DIR, EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)"
+              "when": "covers(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR)"
             },
             {
               "kind": "station",
@@ -915,25 +1212,25 @@
               "kind": "station",
               "id": "EPLL_TMA",
               "label": "LL TMA",
-              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRA_TMA",
               "label": "RA TMA",
-              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
-            },
-            {
-              "kind": "station",
-              "id": "EPDE_MTMA",
-              "label": "DE MTMA",
-              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR)"
             },
             {
               "kind": "station",
               "id": "EPLB_TMA",
               "label": "LB TMA",
-              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP)"
             },
             {
               "kind": "sep",
@@ -944,37 +1241,79 @@
               "kind": "station",
               "id": "EPKK_TMA_W",
               "label": "KK APP",
-              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK W APP",
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "KK E APP",
-              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRZ_TMA",
               "label": "RZ APP",
-              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+              "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO APP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
               "label": "PO N APP",
-              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
               "label": "PO S APP",
-              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPGD_UTMA",
               "label": "GD APP",
-              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+              "when": "same(EPGD_UTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR)"
             }
           ]
         },
@@ -1014,13 +1353,13 @@
           "label": "KK TWR",
           "kind": "station",
           "id": "EPKK_TWR",
-          "when": "covers(EPKK_DIR, EPKK_TMA_W, EPKK_TMA_E) and posonline(EPKK_TWR)"
+          "when": "covers(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR) and posonline(EPKK_TWR)"
         },
         {
           "label": "KT TWR",
           "kind": "station",
           "id": "EPKT_TWR",
-          "when": "covers(EPKT_DIR, EPKK_TMA_W, EPKK_TMA_E) and posonline(EPKT_TWR)"
+          "when": "covers(EPKK_TMA_W, EPKK_TMA_E, EPKT_DIR) and posonline(EPKT_TWR)"
         },
         {
           "label": "RZ TWR",
@@ -1029,40 +1368,64 @@
           "when": "covers(EPRZ_TMA) and posonline(EPRZ_TWR)"
         },
         {
-          "label": "KK FIN",
+          "label": "APP",
           "kind": "station",
-          "id": "EPKK_DIR",
-          "when": "posonline(EPKK_KK_APP) and not pos(EPKK_KK_APP)"
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_DIR) and not same(EPKK_TMA_W, EPKT_DIR) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR)"
         },
         {
-          "label": "KT FIN",
+          "label": "APP",
           "kind": "station",
-          "id": "EPKT_DIR",
-          "when": "posonline(EPKK_KT_APP) and not pos(EPKK_KT_APP)"
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR) and not same(EPKK_TMA_W, EPKT_DIR) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPKT_DIR) and not same(EPKK_TMA_W, EPKK_DIR) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR, EPKT_DIR) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR)"
         },
         {
           "label": "APP W",
           "kind": "station",
           "id": "EPKK_TMA_W",
-          "when": "posonline(EPKK_APP) and not pos(EPKK_APP)"
+          "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_DIR) and not same(EPKK_TMA_W, EPKT_DIR) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR) and not same(EPKK_TMA_W, EPKT_DIR) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPKT_DIR) and not same(EPKK_TMA_W, EPKK_DIR) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR, EPKT_DIR) and not same(EPKK_TMA_W, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR)"
         },
         {
           "label": "APP E",
           "kind": "station",
           "id": "EPKK_TMA_E",
-          "when": "posonline(EPKK_E_APP) and not pos(EPKK_E_APP)"
+          "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR)"
+        },
+        {
+          "label": "KK FIN",
+          "kind": "station",
+          "id": "EPKK_DIR",
+          "when": "same(EPKK_DIR) and not same(EPKK_TMA_W, EPKK_DIR) and not same(EPKK_TMA_E, EPKK_DIR) and not covers(EPKK_DIR) and not ownedby(EPKK_DIR, *_CTR)"
+        },
+        {
+          "label": "KT FIN",
+          "kind": "station",
+          "id": "EPKT_DIR",
+          "when": "same(EPKT_DIR) and not same(EPKK_TMA_W, EPKT_DIR) and not same(EPKK_TMA_E, EPKT_DIR) and not same(EPKK_DIR, EPKT_DIR) and not covers(EPKT_DIR) and not ownedby(EPKT_DIR, *_CTR)"
         },
         {
           "label": "RZ APP",
           "kind": "station",
           "id": "EPRZ_TMA",
-          "when": "posonline(EPKK_RZ_APP) and not pos(EPKK_RZ_APP)"
+          "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not same(EPKK_DIR, EPRZ_TMA) and not same(EPKT_DIR, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR)"
         },
         {
           "label": "ACC J",
           "kind": "station",
           "id": "EPWWJ_LOW",
-          "when": "covers(EPKK_DIR, EPKT_DIR, EPKK_TMA_W, EPKK_TMA_E)"
+          "when": "covers(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR, EPKT_DIR)"
         },
         {
           "label": "ACC R",
@@ -1091,12 +1454,6 @@
           "when": "",
           "entries": [
             {
-              "kind": "station",
-              "id": "EPPO_TMA_S",
-              "label": "PO S APP",
-              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
-            },
-            {
               "kind": "sep",
               "label": "",
               "when": ""
@@ -1104,26 +1461,92 @@
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
+              "label": "WA APP UP",
+              "when": "same(EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
               "label": "WA N APP",
-              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "WA S APP",
-              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO APP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
               "label": "PO N APP",
-              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPGD_UTMA",
               "label": "GD APP",
-              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+              "when": "same(EPGD_UTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP)"
             }
           ]
         },
@@ -1178,16 +1601,22 @@
           "when": "covers(EPPO_TMA_N) and posonline(EPKS_TWR)"
         },
         {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR)"
+        },
+        {
           "label": "APP N",
           "kind": "station",
           "id": "EPPO_TMA_N",
-          "when": "posonline(EPPO_N_APP) and not pos(EPPO_N_APP)"
+          "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR)"
         },
         {
           "label": "APP S",
           "kind": "station",
           "id": "EPPO_TMA_S",
-          "when": "posonline(EPPO_S_APP) and not pos(EPPO_S_APP)"
+          "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR)"
         },
         {
           "label": "ACC D",
@@ -1231,19 +1660,7 @@
               "kind": "station",
               "id": "EPBY_TMA",
               "label": "BY TMA",
-              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
-            },
-            {
-              "kind": "station",
-              "id": "EPGD_UTMA",
-              "label": "GD APP",
-              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
-            },
-            {
-              "kind": "station",
-              "id": "EPKK_TMA_W",
-              "label": "KK APP",
-              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR)"
             },
             {
               "kind": "sep",
@@ -1253,26 +1670,98 @@
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
+              "label": "WA APP UP",
+              "when": "same(EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
               "label": "WA N APP",
-              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "WA S APP",
-              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK W APP",
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "KK E APP",
-              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRZ_TMA",
               "label": "RZ APP",
-              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+              "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "same(EPGD_UTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP)"
             }
           ]
         },
@@ -1306,7 +1795,7 @@
           "label": "GD TWR",
           "kind": "station",
           "id": "EPGD_TWR",
-          "when": "covers(EPGD_LTMA, EPGD_UTMA) and posonline(EPGD_TWR)"
+          "when": "covers(EPGD_UTMA, EPGD_LTMA) and posonline(EPGD_TWR)"
         },
         {
           "label": "BY TWR",
@@ -1318,13 +1807,19 @@
           "label": "APP",
           "kind": "station",
           "id": "EPGD_UTMA",
-          "when": "posonline(EPGD_APP) and not pos(EPGD_APP)"
+          "when": "same(EPGD_UTMA) and same(EPGD_UTMA, EPGD_LTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPGD_UTMA",
+          "when": "same(EPGD_UTMA) and not (same(EPGD_UTMA, EPGD_LTMA)) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR)"
         },
         {
           "label": "L APP",
           "kind": "station",
           "id": "EPGD_LTMA",
-          "when": "posonline(EPGD_L_APP) and not pos(EPGD_L_APP)"
+          "when": "same(EPGD_LTMA) and not same(EPGD_UTMA, EPGD_LTMA) and not covers(EPGD_LTMA) and not ownedby(EPGD_LTMA, *_CTR)"
         },
         {
           "label": "ACC G",
@@ -1360,15 +1855,9 @@
           "entries": [
             {
               "kind": "station",
-              "id": "EPPO_TMA_N",
-              "label": "PO N APP",
-              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
-            },
-            {
-              "kind": "station",
               "id": "EPSY_TMA",
               "label": "SY TMA",
-              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR)"
             },
             {
               "kind": "sep",
@@ -1378,38 +1867,110 @@
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
+              "label": "WA APP UP",
+              "when": "same(EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
               "label": "WA N APP",
-              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "WA S APP",
-              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_W",
               "label": "KK APP",
-              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK W APP",
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "KK E APP",
-              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRZ_TMA",
               "label": "RZ APP",
-              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+              "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO APP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
               "label": "PO S APP",
-              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP)"
             }
           ]
         },
@@ -1458,28 +2019,82 @@
           "when": "posonline(EPWA_GND)"
         },
         {
-          "label": "FIN",
+          "label": "APP",
           "kind": "station",
-          "id": "EPWA_DIR",
-          "when": "posonline(EPWA_F_APP)"
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR)"
         },
         {
           "label": "APP",
           "kind": "station",
           "id": "EPWA_TMA",
-          "when": "posonline(EPWA_APP) or not posonline(EPWA_N_APP, EPWA_S_APP)"
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_S)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_DIR)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_S, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_N)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_S)) and not (same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_DIR)) and not (same(EPWA_TMA, EPWA_TMA_S, EPWA_DIR) and not same(EPWA_TMA, EPWA_TMA_N))"
+        },
+        {
+          "label": "APP UP",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_DIR)"
+        },
+        {
+          "label": "APP UP",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR)"
         },
         {
           "label": "DEP N",
           "kind": "station",
           "id": "EPWA_TMA_N",
-          "when": "posonline(EPWA_N_APP)"
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_DIR)) and not (same(EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR))"
         },
         {
           "label": "DEP S",
           "kind": "station",
           "id": "EPWA_TMA_S",
-          "when": "posonline(EPWA_S_APP)"
+          "when": "same(EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPWA_DIR",
+          "when": "same(EPWA_DIR) and not same(EPWA_TMA, EPWA_DIR) and not same(EPWA_TMA_N, EPWA_DIR) and not same(EPWA_TMA_S, EPWA_DIR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "not online(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S, EPWA_DIR)"
         },
         {
           "label": "MORE",
@@ -1567,19 +2182,49 @@
               "kind": "station",
               "id": "EPWA_TMA",
               "label": "DEP",
-              "when": "posonline(EPWA_APP) or not posonline(EPWA_N_APP, EPWA_S_APP)"
+              "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA",
+              "label": "DEP N",
+              "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA",
+              "label": "DEP S",
+              "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA",
+              "label": "APP",
+              "when": "same(EPWA_TMA) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)) and not (same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S)) and not (same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N))"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "DEP",
+              "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
               "label": "DEP N",
-              "when": "posonline(EPWA_N_APP)"
+              "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S))"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "DEP S",
-              "when": "posonline(EPWA_S_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA",
+              "label": "APP",
+              "when": "not online(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)"
             }
           ]
         }
@@ -1611,19 +2256,49 @@
           "label": "DEP",
           "kind": "station",
           "id": "EPWA_TMA",
-          "when": "posonline(EPWA_APP) or not posonline(EPWA_N_APP, EPWA_S_APP)"
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)"
+        },
+        {
+          "label": "DEP N",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S)"
+        },
+        {
+          "label": "DEP S",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "same(EPWA_TMA) and not (same(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)) and not (same(EPWA_TMA, EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_S)) and not (same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_N))"
+        },
+        {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S)"
         },
         {
           "label": "DEP N",
           "kind": "station",
           "id": "EPWA_TMA_N",
-          "when": "posonline(EPWA_N_APP)"
+          "when": "same(EPWA_TMA_N) and not same(EPWA_TMA, EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S))"
         },
         {
           "label": "DEP S",
           "kind": "station",
           "id": "EPWA_TMA_S",
-          "when": "posonline(EPWA_S_APP)"
+          "when": "same(EPWA_TMA_S) and not same(EPWA_TMA, EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "not online(EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)"
         }
       ]
     },
@@ -1923,22 +2598,40 @@
           "when": "posonline(EPKK_GND)"
         },
         {
-          "label": "FIN",
+          "label": "APP",
           "kind": "station",
-          "id": "EPKK_DIR",
-          "when": "posonline(EPKK_KK_APP)"
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_DIR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR)"
         },
         {
           "label": "APP W",
           "kind": "station",
           "id": "EPKK_TMA_W",
-          "when": "posonline(EPKK_APP)"
+          "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_DIR)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR))"
         },
         {
           "label": "APP E",
           "kind": "station",
           "id": "EPKK_TMA_E",
-          "when": "posonline(EPKK_E_APP) or not posonline(EPKK_APP)"
+          "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPKK_DIR",
+          "when": "same(EPKK_DIR) and not same(EPKK_TMA_W, EPKK_DIR) and not same(EPKK_TMA_E, EPKK_DIR)"
+        },
+        {
+          "label": "APP E",
+          "kind": "station",
+          "id": "EPKK_TMA_E",
+          "when": "not online(EPKK_TMA_W, EPKK_TMA_E, EPKK_DIR)"
         },
         {
           "label": "MORE",
@@ -2019,14 +2712,26 @@
             {
               "kind": "station",
               "id": "EPKK_TMA_W",
+              "label": "DEP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
               "label": "DEP W",
-              "when": "posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E))"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "DEP E",
-              "when": "posonline(EPKK_E_APP) or not posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "DEP E",
+              "when": "not online(EPKK_TMA_W, EPKK_TMA_E)"
             }
           ]
         }
@@ -2055,16 +2760,28 @@
           "when": ""
         },
         {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E)"
+        },
+        {
           "label": "DEP W",
           "kind": "station",
           "id": "EPKK_TMA_W",
-          "when": "posonline(EPKK_APP)"
+          "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E))"
         },
         {
           "label": "DEP E",
           "kind": "station",
           "id": "EPKK_TMA_E",
-          "when": "posonline(EPKK_E_APP) or not posonline(EPKK_APP)"
+          "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E)"
+        },
+        {
+          "label": "DEP E",
+          "kind": "station",
+          "id": "EPKK_TMA_E",
+          "when": "not online(EPKK_TMA_W, EPKK_TMA_E)"
         }
       ]
     },
@@ -2085,22 +2802,40 @@
           "when": "posonline(EPKT_GND)"
         },
         {
-          "label": "FIN",
+          "label": "APP",
           "kind": "station",
-          "id": "EPKT_DIR",
-          "when": "posonline(EPKK_KT_APP)"
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPKT_DIR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPKT_DIR)"
         },
         {
           "label": "APP W",
           "kind": "station",
           "id": "EPKK_TMA_W",
-          "when": ""
+          "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPKT_DIR)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPKT_DIR))"
         },
         {
           "label": "APP E",
           "kind": "station",
           "id": "EPKK_TMA_E",
-          "when": "posonline(EPKK_E_APP)"
+          "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPKT_DIR",
+          "when": "same(EPKT_DIR) and not same(EPKK_TMA_W, EPKT_DIR) and not same(EPKK_TMA_E, EPKT_DIR)"
+        },
+        {
+          "label": "APP W",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "not online(EPKK_TMA_W, EPKK_TMA_E, EPKT_DIR)"
         },
         {
           "label": "MORE",
@@ -2187,14 +2922,26 @@
             {
               "kind": "station",
               "id": "EPKK_TMA_W",
+              "label": "DEP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
               "label": "DEP W",
-              "when": ""
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E))"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "DEP E",
-              "when": "posonline(EPKK_E_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "DEP W",
+              "when": "not online(EPKK_TMA_W, EPKK_TMA_E)"
             }
           ]
         }
@@ -2223,16 +2970,28 @@
           "when": ""
         },
         {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E)"
+        },
+        {
           "label": "DEP W",
           "kind": "station",
           "id": "EPKK_TMA_W",
-          "when": ""
+          "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E))"
         },
         {
           "label": "DEP E",
           "kind": "station",
           "id": "EPKK_TMA_E",
-          "when": "posonline(EPKK_E_APP)"
+          "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E)"
+        },
+        {
+          "label": "DEP W",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "not online(EPKK_TMA_W, EPKK_TMA_E)"
         }
       ]
     },
@@ -2349,16 +3108,28 @@
           "when": "posonline(EPPO_GND)"
         },
         {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S)"
+        },
+        {
           "label": "APP N",
           "kind": "station",
           "id": "EPPO_TMA_N",
-          "when": ""
+          "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S))"
         },
         {
           "label": "APP S",
           "kind": "station",
           "id": "EPPO_TMA_S",
-          "when": "posonline(EPPO_S_APP)"
+          "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "not online(EPPO_TMA_N, EPPO_TMA_S)"
         },
         {
           "label": "MORE",
@@ -2451,14 +3222,26 @@
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
+              "label": "DEP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
               "label": "DEP N",
-              "when": ""
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S))"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
               "label": "DEP S",
-              "when": "posonline(EPPO_S_APP)"
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "DEP N",
+              "when": "not online(EPPO_TMA_N, EPPO_TMA_S)"
             }
           ]
         }
@@ -2487,16 +3270,28 @@
           "when": ""
         },
         {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S)"
+        },
+        {
           "label": "DEP N",
           "kind": "station",
           "id": "EPPO_TMA_N",
-          "when": ""
+          "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S))"
         },
         {
           "label": "DEP S",
           "kind": "station",
           "id": "EPPO_TMA_S",
-          "when": "posonline(EPPO_S_APP)"
+          "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S)"
+        },
+        {
+          "label": "DEP N",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "not online(EPPO_TMA_N, EPPO_TMA_S)"
         }
       ]
     },
@@ -2517,16 +3312,28 @@
           "when": "posonline(EPWR_GND)"
         },
         {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "same(EPPO_TMA_S) and same(EPPO_TMA_S, EPPO_TMA_N)"
+        },
+        {
           "label": "APP S",
           "kind": "station",
           "id": "EPPO_TMA_S",
-          "when": "posonline(EPPO_S_APP) or not posonline(EPPO_N_APP)"
+          "when": "same(EPPO_TMA_S) and not (same(EPPO_TMA_S, EPPO_TMA_N))"
         },
         {
           "label": "APP N",
           "kind": "station",
           "id": "EPPO_TMA_N",
-          "when": "posonline(EPPO_N_APP)"
+          "when": "same(EPPO_TMA_N) and not same(EPPO_TMA_S, EPPO_TMA_N)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "not online(EPPO_TMA_S, EPPO_TMA_N)"
         },
         {
           "label": "MORE",
@@ -2607,14 +3414,26 @@
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
+              "label": "DEP",
+              "when": "same(EPPO_TMA_S) and same(EPPO_TMA_S, EPPO_TMA_N)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
               "label": "DEP S",
-              "when": "posonline(EPPO_S_APP) or not posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_S) and not (same(EPPO_TMA_S, EPPO_TMA_N))"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
               "label": "DEP N",
-              "when": "posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_N) and not same(EPPO_TMA_S, EPPO_TMA_N)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "DEP S",
+              "when": "not online(EPPO_TMA_S, EPPO_TMA_N)"
             }
           ]
         }
@@ -2643,16 +3462,28 @@
           "when": ""
         },
         {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "same(EPPO_TMA_S) and same(EPPO_TMA_S, EPPO_TMA_N)"
+        },
+        {
           "label": "DEP S",
           "kind": "station",
           "id": "EPPO_TMA_S",
-          "when": "posonline(EPPO_S_APP) or not posonline(EPPO_N_APP)"
+          "when": "same(EPPO_TMA_S) and not (same(EPPO_TMA_S, EPPO_TMA_N))"
         },
         {
           "label": "DEP N",
           "kind": "station",
           "id": "EPPO_TMA_N",
-          "when": "posonline(EPPO_N_APP)"
+          "when": "same(EPPO_TMA_N) and not same(EPPO_TMA_S, EPPO_TMA_N)"
+        },
+        {
+          "label": "DEP S",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "not online(EPPO_TMA_S, EPPO_TMA_N)"
         }
       ]
     },
@@ -2732,16 +3563,28 @@
           "when": "posonline(EPGD_GND)"
         },
         {
-          "label": "L APP",
+          "label": "APP",
           "kind": "station",
-          "id": "EPGD_LTMA",
-          "when": "posonline(EPGD_L_APP)"
+          "id": "EPGD_UTMA",
+          "when": "same(EPGD_UTMA) and same(EPGD_UTMA, EPGD_LTMA)"
         },
         {
           "label": "APP",
           "kind": "station",
           "id": "EPGD_UTMA",
-          "when": ""
+          "when": "same(EPGD_UTMA) and not (same(EPGD_UTMA, EPGD_LTMA))"
+        },
+        {
+          "label": "L APP",
+          "kind": "station",
+          "id": "EPGD_LTMA",
+          "when": "same(EPGD_LTMA) and not same(EPGD_UTMA, EPGD_LTMA)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPGD_UTMA",
+          "when": "not online(EPGD_UTMA, EPGD_LTMA)"
         },
         {
           "label": "MORE",
@@ -2833,15 +3676,27 @@
             },
             {
               "kind": "station",
-              "id": "EPGD_LTMA",
-              "label": "L DEP",
-              "when": "posonline(EPGD_L_APP)"
+              "id": "EPGD_UTMA",
+              "label": "APP",
+              "when": "same(EPGD_UTMA) and same(EPGD_UTMA, EPGD_LTMA)"
             },
             {
               "kind": "station",
               "id": "EPGD_UTMA",
-              "label": "DEP",
-              "when": ""
+              "label": "APP",
+              "when": "same(EPGD_UTMA) and not (same(EPGD_UTMA, EPGD_LTMA))"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_LTMA",
+              "label": "L APP",
+              "when": "same(EPGD_LTMA) and not same(EPGD_UTMA, EPGD_LTMA)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "APP",
+              "when": "not online(EPGD_UTMA, EPGD_LTMA)"
             }
           ]
         }
@@ -3294,98 +4149,122 @@
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
+              "label": "WA APP UP",
+              "when": "same(EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
               "label": "WA N APP",
-              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "WA S APP",
-              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_W",
               "label": "KK APP",
-              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK W APP",
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "KK E APP",
-              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRZ_TMA",
               "label": "RZ APP",
-              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+              "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO APP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
               "label": "PO N APP",
-              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
               "label": "PO S APP",
-              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPGD_UTMA",
               "label": "GD APP",
-              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+              "when": "same(EPGD_UTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPLL_TMA",
               "label": "LL TMA",
-              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRA_TMA",
               "label": "RA TMA",
-              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR)"
             },
             {
               "kind": "station",
               "id": "EPLB_TMA",
               "label": "LB TMA",
-              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR)"
             },
             {
               "kind": "station",
               "id": "EPBY_TMA",
               "label": "BY TMA",
-              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR)"
             },
             {
               "kind": "station",
               "id": "EPZG_TMA",
               "label": "ZG TMA",
-              "when": "not covers(EPZG_TMA) and posonline(EPZG_TWR, EPPO_N_APP)"
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR)"
             },
             {
               "kind": "station",
               "id": "EPSC_TMA",
               "label": "SC TMA",
-              "when": "not covers(EPSC_TMA) and posonline(EPSC_TWR)"
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR)"
             },
             {
               "kind": "station",
               "id": "EPSY_TMA",
               "label": "SY TMA",
-              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR)"
             },
             {
               "kind": "station",
               "id": "EPDE_MTMA",
               "label": "DE MTMA",
-              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP)"
             }
           ]
         },
@@ -3558,98 +4437,122 @@
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
+              "label": "WA APP UP",
+              "when": "same(EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
               "label": "WA N APP",
-              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "WA S APP",
-              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_W",
               "label": "KK APP",
-              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK W APP",
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "KK E APP",
-              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRZ_TMA",
               "label": "RZ APP",
-              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+              "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO APP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
               "label": "PO N APP",
-              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
               "label": "PO S APP",
-              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPGD_UTMA",
               "label": "GD APP",
-              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+              "when": "same(EPGD_UTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPLL_TMA",
               "label": "LL TMA",
-              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRA_TMA",
               "label": "RA TMA",
-              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR)"
             },
             {
               "kind": "station",
               "id": "EPLB_TMA",
               "label": "LB TMA",
-              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR)"
             },
             {
               "kind": "station",
               "id": "EPBY_TMA",
               "label": "BY TMA",
-              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR)"
             },
             {
               "kind": "station",
               "id": "EPZG_TMA",
               "label": "ZG TMA",
-              "when": "not covers(EPZG_TMA) and posonline(EPZG_TWR, EPPO_N_APP)"
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR)"
             },
             {
               "kind": "station",
               "id": "EPSC_TMA",
               "label": "SC TMA",
-              "when": "not covers(EPSC_TMA) and posonline(EPSC_TWR)"
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR)"
             },
             {
               "kind": "station",
               "id": "EPSY_TMA",
               "label": "SY TMA",
-              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR)"
             },
             {
               "kind": "station",
               "id": "EPDE_MTMA",
               "label": "DE MTMA",
-              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP)"
             }
           ]
         },
@@ -3956,98 +4859,122 @@
             {
               "kind": "station",
               "id": "EPWA_TMA_N",
+              "label": "WA APP UP",
+              "when": "same(EPWA_TMA_N) and same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
               "label": "WA N APP",
-              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_N) and not (same(EPWA_TMA_N, EPWA_TMA_S)) and not covers(EPWA_TMA_N) and not ownedby(EPWA_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPWA_TMA_S",
               "label": "WA S APP",
-              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "same(EPWA_TMA_S) and not same(EPWA_TMA_N, EPWA_TMA_S) and not covers(EPWA_TMA_S) and not ownedby(EPWA_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_W",
               "label": "KK APP",
-              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "same(EPKK_TMA_W) and same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK W APP",
+              "when": "same(EPKK_TMA_W) and not (same(EPKK_TMA_W, EPKK_TMA_E) and not same(EPKK_TMA_W, EPRZ_TMA)) and not (same(EPKK_TMA_W, EPKK_TMA_E, EPRZ_TMA)) and not covers(EPKK_TMA_W) and not ownedby(EPKK_TMA_W, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPKK_TMA_E",
               "label": "KK E APP",
-              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+              "when": "same(EPKK_TMA_E) and not same(EPKK_TMA_W, EPKK_TMA_E) and not covers(EPKK_TMA_E) and not ownedby(EPKK_TMA_E, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRZ_TMA",
               "label": "RZ APP",
-              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+              "when": "same(EPRZ_TMA) and not same(EPKK_TMA_W, EPRZ_TMA) and not same(EPKK_TMA_E, EPRZ_TMA) and not covers(EPRZ_TMA) and not ownedby(EPRZ_TMA, *_CTR, *_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO APP",
+              "when": "same(EPPO_TMA_N) and same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_N",
               "label": "PO N APP",
-              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+              "when": "same(EPPO_TMA_N) and not (same(EPPO_TMA_N, EPPO_TMA_S)) and not covers(EPPO_TMA_N) and not ownedby(EPPO_TMA_N, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPPO_TMA_S",
               "label": "PO S APP",
-              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+              "when": "same(EPPO_TMA_S) and not same(EPPO_TMA_N, EPPO_TMA_S) and not covers(EPPO_TMA_S) and not ownedby(EPPO_TMA_S, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPGD_UTMA",
               "label": "GD APP",
-              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+              "when": "same(EPGD_UTMA) and not covers(EPGD_UTMA) and not ownedby(EPGD_UTMA, *_CTR, *_TWR)"
             },
             {
               "kind": "station",
               "id": "EPLL_TMA",
               "label": "LL TMA",
-              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPLL_TMA) and ownedby(EPLL_TMA, EPLL_TWR)"
             },
             {
               "kind": "station",
               "id": "EPRA_TMA",
               "label": "RA TMA",
-              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+              "when": "not covers(EPRA_TMA) and ownedby(EPRA_TMA, EPRA_TWR)"
             },
             {
               "kind": "station",
               "id": "EPLB_TMA",
               "label": "LB TMA",
-              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+              "when": "not covers(EPLB_TMA) and ownedby(EPLB_TMA, EPLB_TWR)"
             },
             {
               "kind": "station",
               "id": "EPBY_TMA",
               "label": "BY TMA",
-              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
+              "when": "not covers(EPBY_TMA) and ownedby(EPBY_TMA, EPBY_TWR)"
             },
             {
               "kind": "station",
               "id": "EPZG_TMA",
               "label": "ZG TMA",
-              "when": "not covers(EPZG_TMA) and posonline(EPZG_TWR, EPPO_N_APP)"
+              "when": "not covers(EPZG_TMA) and ownedby(EPZG_TMA, EPZG_TWR)"
             },
             {
               "kind": "station",
               "id": "EPSC_TMA",
               "label": "SC TMA",
-              "when": "not covers(EPSC_TMA) and posonline(EPSC_TWR)"
+              "when": "not covers(EPSC_TMA) and ownedby(EPSC_TMA, EPSC_TWR)"
             },
             {
               "kind": "station",
               "id": "EPSY_TMA",
               "label": "SY TMA",
-              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+              "when": "not covers(EPSY_TMA) and ownedby(EPSY_TMA, EPSY_TWR)"
             },
             {
               "kind": "station",
               "id": "EPDE_MTMA",
               "label": "DE MTMA",
-              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+              "when": "not covers(EPDE_MTMA) and ownedby(EPDE_MTMA, EPDE_APP)"
             }
           ]
         },

@@ -103,7 +103,13 @@ button:disabled { cursor: default; color: var(--dim); }
 .preset.empty { visibility: hidden; }
 
 #actions { display: flex; gap: 4px; flex: none; height: clamp(28px, 25vh, 64px); }
-.primary { flex: 1; min-width: 0; font-size: clamp(12px, 4.5vmin, 18px); letter-spacing: .4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
+/* primary action and the search button, 3 : 1 */
+#actMain { flex: 1; min-width: 0; display: flex; gap: 4px; }
+.search { flex: 1 1 0; min-width: 0; padding: 0; display: flex; align-items: center; justify-content: center; color: var(--dim); }
+.search svg { height: 55%; max-height: 22px; max-width: 80%; }
+.search:hover { color: var(--text); }
+.search.open { border-color: var(--text); color: var(--text); }
+.primary { flex: 3 1 0; min-width: 0; font-size: clamp(12px, 4.5vmin, 18px); letter-spacing: .4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 6px; }
 .primary.answer { background: var(--ring); border-color: var(--ring); color: #000; animation: blink-ring .5s steps(1) infinite; }
 .primary.answer.prio { animation-name: blink-prio; color: #fff; }
 .primary.end { background: var(--active); border-color: var(--active); color: #000; }
@@ -159,6 +165,23 @@ body.folderwin .fwrap { height: 100%; }
   color: var(--dim);
   letter-spacing: .3px;
 }
+.fsearch {
+  flex: none;
+  height: 20px;
+  min-width: 0;
+  padding: 0 5px;
+  font: inherit;
+  font-size: 11px;
+  color: var(--text);
+  background: var(--key);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  outline: none;
+  text-transform: uppercase;
+}
+.fsearch:focus { border-color: var(--dim); }
+.fsearch::placeholder { text-transform: none; color: var(--dim); }
+.fempty { padding: 4px; font-size: 10px; color: var(--dim); }
 .flist { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 2px; }
 .preset.frow { flex: none; flex-direction: row; justify-content: space-between; gap: 6px; padding: 0 6px; }
 /* The user's label wins: it keeps its full width (up to the row), the station ID / state shrinks first. */
@@ -180,9 +203,8 @@ body.folderwin .fwrap { height: 100%; }
 @media (aspect-ratio < 1) {
   .preset .lbl { font-size: clamp(12px, 9vw, 22px); }
   #actions { flex-direction: column; height: auto; }
+  #actMain { flex: none; height: clamp(40px, 18vh, 96px); }
   .primary {
-    flex: none;
-    height: clamp(40px, 18vh, 96px);
     white-space: normal;
     word-break: break-word;
     font-size: clamp(11px, 8vw, 18px);
@@ -191,6 +213,12 @@ body.folderwin .fwrap { height: 100%; }
   .secondary { width: auto; height: clamp(22px, 7vh, 36px); }
 }
 @media (max-width: 130px) { #me { display: none; } }
+/* ultra narrow vertical panel: search goes under the action button */
+@media (aspect-ratio < 1) and (max-width: 130px) {
+  #actMain { flex-direction: column; height: auto; }
+  #actMain .primary { flex: none; height: clamp(40px, 18vh, 96px); }
+  #actMain .search { flex: none; height: clamp(20px, 6vh, 30px); }
+}
 /* very narrow panel (min. 40 px): drop the title-bar extras, keep settings and close reachable */
 @media (max-width: 100px) {
   #btnPin { display: none; }

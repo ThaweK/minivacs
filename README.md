@@ -39,8 +39,10 @@ Built from the vacs EP profiles and station top-down chains, plus the EPWW secto
 | ACC (any sector set) | *ACC*: neighbour sectors at each level you own, *APP*: staffed approach units under you (or the tower, when you cover its APP), *FIR*: foreign sectors along your border, *FIS*, FMP |
 | FMP, FIS, other | DEL / ACC / APP / TWR / FIS lists of who is online |
 
-Tiles hide themselves when nobody would answer them separately: `GND` only while a GND is logged in (otherwise TWR
-has it), `DEP S` only while EPWA_S_APP is logged in, and so on. Belarus and Ukraine are not in vacs-data, so the
+One tile / row per controller: stations covered by the same person merge, e.g. KK `APP W` + `APP E` → `APP`,
+WA `DEP N` + `DEP S` → `APP UP`, WA `APP` + N + S (+ FIN) → `APP`, ACC `D L` + `D M` + `D H` → `D LMH`. `GND` shows
+only while a GND is logged in (otherwise TWR has it). Owners are worked out from the vacs-data top-down chains
+(`same()` / `ownedby()`), since vacs itself only says which stations are online and which are yours. Belarus and Ukraine are not in vacs-data, so the
 FIR list has no stations for them. Regenerate after vacs-data changes:
 `python3 tools/make_epww_config.py <path to a vacs-data checkout>`.
 
@@ -69,8 +71,12 @@ Windows SmartScreen may warn on first start because the exe is not code-signed (
 - ID suggestions in the settings: own station, online in vacs, your vacs profile (with the key label), Polish
   dataset (`ui/vacs-ids-ep.js`, generated from vacs-data — regenerate when the dataset changes).
 - Your labels win over station IDs (the ID is shortened first); IDs can be hidden ("Show station IDs…").
+- Search (🔍 next to the action button, 1/4 of its width; under it in a very narrow vertical panel, or `/` /
+  `Ctrl+F`): a list in the folder style with every station vacs reports online (except your own), filtered as you
+  type by station ID and the key label from your vacs profile (`kk twr`, `wa n`). `Enter` calls the first row,
+  right-click = PRIO, `Esc` closes.
 - Keys (window focused): `Enter` / `Space` answer / hang up, `Esc` closes the list or ends the current call while
-  another one is ringing, `1`–`9` tiles (`Shift` = PRIO).
+  another one is ringing, `1`–`9` tiles (`Shift` = PRIO), `/` search.
 - Window position and size are stored in `vacs-mini.json`.
 
 ## Config file `vacs-mini.json`
@@ -97,6 +103,8 @@ Layouts (`layouts`) hold **only** the structure of tiles / folders / stations.
 | `online(...)` | station online (anyone) | `online(EPKK_TMA_*)` |
 | `posonline(...)` | callsign logged in (anyone) | `posonline(EPKK_APP)` |
 | `cid(...)` | my VATSIM CID | `cid(1234567)` |
+| `same(...)` | all these stations are online and covered by one controller | `same(EPKK_TMA_W, EPKK_TMA_E)` |
+| `ownedby(S, ...)` | station S is covered by one of these positions | `ownedby(EPWA_TMA_N, *_CTR)` |
 | `connected` | connected to the vacs network | |
 
 Several IDs in one function = any of them; `*` and `?` are wildcards (case-insensitive).
