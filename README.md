@@ -23,8 +23,26 @@ Stack: Tauri v2 (Rust + WebView2), UI in plain HTML/JS (`ui/`). No Node, no bund
    so the start order does not matter. The dot in the title bar turns green once vacs is connected to the network.
    A different address/port can be set in vacs mini → ⚙ → *vacs address*.
 4. **Add tiles.** ⚙ → *+ Add tile* → pick a station (suggestions come from vacs, your vacs profile and the Polish
-   dataset) → *Save*. Optional: copy [`vacs-mini.example.json`](vacs-mini.example.json) next to the exe as
-   `vacs-mini.json` for ready-made ACC / APP / TWR layouts for EPWW.
+   dataset) → *Save*. Or take a ready-made config (below) and save it next to the exe as `vacs-mini.json`.
+
+## Ready-made config for Poland (EPWW)
+
+[`vacs-mini.epww.json`](vacs-mini.epww.json) has a layout for every EPWW position; the right one is picked on login.
+Built from the vacs EP profiles and station top-down chains, plus the EPWW sectorisation (AIP ENR 2.1).
+
+| You are | Tiles |
+|---|---|
+| DEL | FMP, GND, TWR, departure APP (e.g. `DEP N` / `DEP S` at EPWA, `DEP W` / `DEP E` at EPKK) |
+| GND | DEL, TWR; *MORE*: FMP, departure APP |
+| TWR | DEL, GND, FIN, APP, DEP; *MORE*: ACC over the airport, local FIS, FMP. Towers without APP (EPLB, EPSC, EPSY): ACC tile |
+| APP | towers below you, the other sectors of your unit (FIN, N / S…), ACC above; *ACC* (sectors around the TMA), *TMA* (staffed approach units nearby), *FIS* |
+| ACC (any sector set) | *ACC*: neighbour sectors at each level you own, *APP*: staffed approach units under you (or the tower, when you cover its APP), *FIR*: foreign sectors along your border, *FIS*, FMP |
+| FMP, FIS, other | DEL / ACC / APP / TWR / FIS lists of who is online |
+
+Tiles hide themselves when nobody would answer them separately: `GND` only while a GND is logged in (otherwise TWR
+has it), `DEP S` only while EPWA_S_APP is logged in, and so on. Belarus and Ukraine are not in vacs-data, so the
+FIR list has no stations for them. Regenerate after vacs-data changes:
+`python3 tools/make_epww_config.py <path to a vacs-data checkout>`.
 
 Windows SmartScreen may warn on first start because the exe is not code-signed (*More info → Run anyway*).
 
@@ -134,5 +152,5 @@ windows and no config file (settings live in browser storage); `?addr=host:port`
 
 ## Licence notes
 
-`ui/vacs-ids-ep.js` is derived from the vacs-data dataset and is licensed under CC BY-NC-SA 4.0 —
-see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+`ui/vacs-ids-ep.js` and `vacs-mini.epww.json` are derived from the vacs-data dataset and are licensed under
+CC BY-NC-SA 4.0 — see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

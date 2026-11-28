@@ -122,6 +122,7 @@ window.VacsConfig = (() => {
   // ---- folder entries <-> text (settings textarea)
   //   EPWA_TWR Okecie TWR            station + label
   //   pos:EPKK_APP KRK APP           position
+  //   "LKAA NL" Praha N              ID containing spaces, in double quotes
   //   ---                            thin separator line
   //   --- Warszawa ---               separator with text
   //   <any line> if <condition>      shown only when the condition is true
@@ -129,7 +130,8 @@ window.VacsConfig = (() => {
     return list.map((e) => {
       let line;
       if (e.kind === 'sep') line = e.label ? `--- ${e.label} ---` : '---';
-      else line = (e.kind === 'position' ? 'pos:' : '') + e.id + (e.label ? ' ' + e.label : '');
+      // IDs with spaces (vacs has some, e.g. "LKAA NL") are written in double quotes.
+      else line = (e.kind === 'position' ? 'pos:' : '') + (/\s/.test(e.id) ? `"${e.id}"` : e.id) + (e.label ? ' ' + e.label : '');
       return e.when ? `${line} if ${e.when}` : line;
     }).join('\n');
   }
@@ -143,13 +145,11 @@ window.VacsConfig = (() => {
       if (/^-{3,}/.test(body)) {
         return { kind: 'sep', label: body.replace(/^-+/, '').replace(/-+$/, '').trim(), when };
       }
-      const mm = body.match(/^(\S+)\s*(.*)$/);
+      const mm = body.match(/^(pos:|stn:)?(?:"([^"]*)"|(\S+))\s*(.*)$/i);
       if (!mm) return null;
-      let id = mm[1];
-      let kind = 'station';
-      if (/^pos:/i.test(id)) { kind = 'position'; id = id.slice(4); } else if (/^stn:/i.test(id)) { id = id.slice(4); }
-      id = id.toUpperCase();
-      return id ? { kind, id, label: mm[2].trim(), when } : null;
+      const kind = mm[1] && mm[1].toLowerCase() === 'pos:' ? 'position' : 'station';
+      const id = (mm[2] !== undefined ? mm[2] : mm[3]).trim().replace(/\s+/g, ' ').toUpperCase();
+      return id ? { kind, id, label: mm[4].trim(), when } : null;
     }).filter(Boolean);
   }
 

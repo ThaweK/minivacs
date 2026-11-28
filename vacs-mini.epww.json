@@ -1,0 +1,4229 @@
+{
+  "version": 2,
+  "addr": "127.0.0.1:9600",
+  "sourceStation": "",
+  "onTop": true,
+  "showIds": false,
+  "list": {
+    "side": "auto",
+    "width": 150,
+    "rowHeight": 24,
+    "maxRows": 16,
+    "closeOnDial": true
+  },
+  "tiles": {
+    "flow": "auto",
+    "dynamic": true
+  },
+  "window": null,
+  "layoutMode": "auto",
+  "layouts": [
+    {
+      "name": "ACC",
+      "when": "pos(EPWW_*_CTR) and not pos(EPWW_I_CTR, EPWW_IE_CTR)",
+      "presets": [
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "LOW",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_LOW",
+              "label": "B L",
+              "when": "not covers(EPWWB_LOW) and covers(EPWWD_LOW, EPWWF_LOW, EPWWG_LOW, EPWWB_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": "not covers(EPWWC_LOW) and covers(EPWWG_LOW, EPWWJ_LOW, EPWWT_LOW, EPWWE_LOW, EPWWD_LOW, EPWWC_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_LOW",
+              "label": "D L",
+              "when": "not covers(EPWWD_LOW) and covers(EPWWT_LOW, EPWWB_LOW, EPWWC_LOW, EPWWG_LOW, EPWWD_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E L",
+              "when": "not covers(EPWWE_LOW) and covers(EPWWN_LOW, EPWWR_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWG_LOW, EPWWE_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F L",
+              "when": "not covers(EPWWF_LOW) and covers(EPWWG_LOW, EPWWB_LOW, EPWWF_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": "not covers(EPWWG_LOW) and covers(EPWWC_LOW, EPWWF_LOW, EPWWN_LOW, EPWWB_LOW, EPWWD_LOW, EPWWE_LOW, EPWWG_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J L",
+              "when": "not covers(EPWWJ_LOW) and covers(EPWWR_LOW, EPWWC_LOW, EPWWE_LOW, EPWWT_LOW, EPWWJ_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_LOW",
+              "label": "N L",
+              "when": "not covers(EPWWN_LOW) and covers(EPWWE_LOW, EPWWG_LOW, EPWWN_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R L",
+              "when": "not covers(EPWWR_LOW) and covers(EPWWE_LOW, EPWWJ_LOW, EPWWR_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T L",
+              "when": "not covers(EPWWT_LOW) and covers(EPWWD_LOW, EPWWC_LOW, EPWWJ_LOW, EPWWT_MID)"
+            },
+            {
+              "kind": "sep",
+              "label": "MID",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_MID",
+              "label": "B M",
+              "when": "not covers(EPWWB_MID) and covers(EPWWD_MID, EPWWF_MID, EPWWG_MID, EPWWB_LOW, EPWWB_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_MID",
+              "label": "C M",
+              "when": "not covers(EPWWC_MID) and covers(EPWWG_MID, EPWWJ_MID, EPWWT_MID, EPWWE_MID, EPWWD_MID, EPWWC_LOW, EPWWC_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_MID",
+              "label": "D M",
+              "when": "not covers(EPWWD_MID) and covers(EPWWT_MID, EPWWB_MID, EPWWC_MID, EPWWG_MID, EPWWD_LOW, EPWWD_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_MID",
+              "label": "E M",
+              "when": "not covers(EPWWE_MID) and covers(EPWWN_MID, EPWWR_MID, EPWWC_MID, EPWWJ_MID, EPWWG_MID, EPWWE_LOW, EPWWE_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_MID",
+              "label": "F M",
+              "when": "not covers(EPWWF_MID) and covers(EPWWG_MID, EPWWB_MID, EPWWF_LOW, EPWWF_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_MID",
+              "label": "G M",
+              "when": "not covers(EPWWG_MID) and covers(EPWWC_MID, EPWWF_MID, EPWWN_MID, EPWWB_MID, EPWWD_MID, EPWWE_MID, EPWWG_LOW, EPWWG_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_MID",
+              "label": "J M",
+              "when": "not covers(EPWWJ_MID) and covers(EPWWR_MID, EPWWC_MID, EPWWE_MID, EPWWT_MID, EPWWJ_LOW, EPWWJ_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_MID",
+              "label": "N M",
+              "when": "not covers(EPWWN_MID) and covers(EPWWE_MID, EPWWG_MID, EPWWN_LOW, EPWWN_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_MID",
+              "label": "R M",
+              "when": "not covers(EPWWR_MID) and covers(EPWWE_MID, EPWWJ_MID, EPWWR_LOW, EPWWR_HIGH)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_MID",
+              "label": "T M",
+              "when": "not covers(EPWWT_MID) and covers(EPWWD_MID, EPWWC_MID, EPWWJ_MID, EPWWT_LOW, EPWWT_HIGH)"
+            },
+            {
+              "kind": "sep",
+              "label": "HIGH",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_HIGH",
+              "label": "B H",
+              "when": "not covers(EPWWB_HIGH) and covers(EPWWD_HIGH, EPWWF_HIGH, EPWWG_HIGH, EPWWB_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_HIGH",
+              "label": "C H",
+              "when": "not covers(EPWWC_HIGH) and covers(EPWWG_HIGH, EPWWJ_HIGH, EPWWT_HIGH, EPWWE_HIGH, EPWWD_HIGH, EPWWC_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_HIGH",
+              "label": "D H",
+              "when": "not covers(EPWWD_HIGH) and covers(EPWWT_HIGH, EPWWB_HIGH, EPWWC_HIGH, EPWWG_HIGH, EPWWD_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_HIGH",
+              "label": "E H",
+              "when": "not covers(EPWWE_HIGH) and covers(EPWWN_HIGH, EPWWR_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWG_HIGH, EPWWE_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_HIGH",
+              "label": "F H",
+              "when": "not covers(EPWWF_HIGH) and covers(EPWWG_HIGH, EPWWB_HIGH, EPWWF_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_HIGH",
+              "label": "G H",
+              "when": "not covers(EPWWG_HIGH) and covers(EPWWC_HIGH, EPWWF_HIGH, EPWWN_HIGH, EPWWB_HIGH, EPWWD_HIGH, EPWWE_HIGH, EPWWG_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_HIGH",
+              "label": "J H",
+              "when": "not covers(EPWWJ_HIGH) and covers(EPWWR_HIGH, EPWWC_HIGH, EPWWE_HIGH, EPWWT_HIGH, EPWWJ_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWN_HIGH",
+              "label": "N H",
+              "when": "not covers(EPWWN_HIGH) and covers(EPWWE_HIGH, EPWWG_HIGH, EPWWN_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_HIGH",
+              "label": "R H",
+              "when": "not covers(EPWWR_HIGH) and covers(EPWWE_HIGH, EPWWJ_HIGH, EPWWR_MID)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_HIGH",
+              "label": "T H",
+              "when": "not covers(EPWWT_HIGH) and covers(EPWWD_HIGH, EPWWC_HIGH, EPWWJ_HIGH, EPWWT_MID)"
+            }
+          ]
+        },
+        {
+          "label": "APP",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "APP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "WA N APP",
+              "when": "not covers(EPWA_TMA_N) and covers(EPWWC_LOW, EPWWE_LOW, EPWWG_LOW) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "WA S APP",
+              "when": "not covers(EPWA_TMA_S) and covers(EPWWC_LOW, EPWWE_LOW, EPWWR_LOW, EPWWJ_LOW) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "not covers(EPKK_TMA_W) and covers(EPWWJ_LOW, EPWWT_LOW) and posonline(EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "KK E APP",
+              "when": "not covers(EPKK_TMA_E) and covers(EPWWJ_LOW) and posonline(EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "RZ APP",
+              "when": "not covers(EPRZ_TMA) and covers(EPWWR_LOW) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "not covers(EPPO_TMA_N) and covers(EPWWD_LOW, EPWWG_LOW, EPWWC_LOW) and posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "not covers(EPPO_TMA_S) and covers(EPWWT_LOW) and posonline(EPPO_S_APP, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "not covers(EPGD_UTMA) and covers(EPWWG_LOW, EPWWF_LOW, EPWWB_LOW) and posonline(EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and covers(EPWWC_LOW) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and covers(EPWWC_LOW, EPWWR_LOW, EPWWJ_LOW) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and covers(EPWWR_LOW) and posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and covers(EPWWG_LOW) and posonline(EPBY_TWR, EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and covers(EPWWD_LOW) and posonline(EPZG_TWR, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and covers(EPWWB_LOW) and posonline(EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and covers(EPWWN_LOW, EPWWG_LOW) and posonline(EPSY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and covers(EPWWR_LOW, EPWWE_LOW) and posonline(EPDE_APP)"
+            },
+            {
+              "kind": "sep",
+              "label": "TWR",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TWR",
+              "label": "WA TWR",
+              "when": "posonline(EPWA_TWR) and not posonline(EPWA_F_APP, EPWA_APP, EPWA_N_APP, EPWA_S_APP) and covers(EPWWC_LOW, EPWWE_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPMO_TWR",
+              "label": "MO TWR",
+              "when": "posonline(EPMO_TWR) and not posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP) and covers(EPWWC_LOW, EPWWE_LOW, EPWWG_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TWR",
+              "label": "LL TWR",
+              "when": "posonline(EPLL_TWR) and not posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP) and covers(EPWWC_LOW, EPWWE_LOW, EPWWR_LOW, EPWWJ_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TWR",
+              "label": "RA TWR",
+              "when": "posonline(EPRA_TWR) and not posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP) and covers(EPWWC_LOW, EPWWE_LOW, EPWWR_LOW, EPWWJ_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TWR",
+              "label": "KK TWR",
+              "when": "posonline(EPKK_TWR) and not posonline(EPKK_KK_APP, EPKK_APP, EPKK_E_APP) and covers(EPWWJ_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKT_TWR",
+              "label": "KT TWR",
+              "when": "posonline(EPKT_TWR) and not posonline(EPKK_APP, EPKK_KT_APP, EPKK_E_APP) and covers(EPWWJ_LOW, EPWWT_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TWR",
+              "label": "RZ TWR",
+              "when": "posonline(EPRZ_TWR) and not posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP) and covers(EPWWR_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TWR",
+              "label": "PO TWR",
+              "when": "posonline(EPPO_TWR) and not posonline(EPPO_N_APP) and covers(EPWWD_LOW, EPWWG_LOW, EPWWC_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWR_TWR",
+              "label": "WR TWR",
+              "when": "posonline(EPWR_TWR) and not posonline(EPPO_S_APP, EPPO_N_APP) and covers(EPWWT_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TWR",
+              "label": "ZG TWR",
+              "when": "posonline(EPZG_TWR) and not posonline(EPPO_N_APP) and covers(EPWWD_LOW, EPWWG_LOW, EPWWC_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_TWR",
+              "label": "GD TWR",
+              "when": "posonline(EPGD_TWR) and not posonline(EPGD_L_APP, EPGD_APP) and covers(EPWWG_LOW, EPWWF_LOW, EPWWB_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TWR",
+              "label": "BY TWR",
+              "when": "posonline(EPBY_TWR) and not posonline(EPGD_APP) and covers(EPWWG_LOW, EPWWF_LOW, EPWWB_LOW)"
+            }
+          ]
+        },
+        {
+          "label": "FIR",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "Bremen / Langen",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDWW-MAR",
+              "label": "EDWW MAR",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDWW-MRZ",
+              "label": "EDWW MRZ",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDWW-FLG",
+              "label": "EDWW FLG",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDUU-OSE12",
+              "label": "OSE 285-365",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDUU-OSE22",
+              "label": "OSE +365",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDUU-HVL12",
+              "label": "HVL 285-365",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDUU-HVL22",
+              "label": "HVL +365",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDUU-SPE",
+              "label": "SPE +315",
+              "when": "covers(EPWWB_*, EPWWD_*, EPWWT_*)"
+            },
+            {
+              "kind": "sep",
+              "label": "Berlin",
+              "when": "covers(EPWWD_*, EPWWB_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDWW-DBAN",
+              "label": "DB N APP",
+              "when": "covers(EPWWD_*, EPWWB_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDWW-DBAS",
+              "label": "DB S APP",
+              "when": "covers(EPWWD_*, EPWWB_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDWW-DBDN",
+              "label": "DB N DEP",
+              "when": "covers(EPWWD_*, EPWWB_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDWW-DBDS",
+              "label": "DB S DEP",
+              "when": "covers(EPWWD_*, EPWWB_*)"
+            },
+            {
+              "kind": "sep",
+              "label": "Munchen",
+              "when": "covers(EPWWT_*, EPWWD_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDMM-SAS",
+              "label": "SAS -165",
+              "when": "covers(EPWWT_*, EPWWD_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EDMM-MEI",
+              "label": "MEI",
+              "when": "covers(EPWWT_*, EPWWD_*)"
+            },
+            {
+              "kind": "sep",
+              "label": "Praha",
+              "when": "covers(EPWWT_*, EPWWJ_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LKAA NL",
+              "label": "LK N -305",
+              "when": "covers(EPWWT_*, EPWWJ_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LKAA NU",
+              "label": "LK N +305",
+              "when": "covers(EPWWT_*, EPWWJ_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LKAA SL",
+              "label": "LK S -305",
+              "when": "covers(EPWWT_*, EPWWJ_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LKAA SU",
+              "label": "LK S +305",
+              "when": "covers(EPWWT_*, EPWWJ_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LKAA MT",
+              "label": "LKMT APP",
+              "when": "covers(EPWWT_*, EPWWJ_*)"
+            },
+            {
+              "kind": "sep",
+              "label": "Bratislava",
+              "when": "covers(EPWWJ_*, EPWWR_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LZBB_CENTER_0L",
+              "label": "LZ C -305",
+              "when": "covers(EPWWJ_*, EPWWR_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LZBB_CENTER_1U",
+              "label": "LZ C +305",
+              "when": "covers(EPWWJ_*, EPWWR_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LZBB_EAST_0L",
+              "label": "LZ E -305",
+              "when": "covers(EPWWJ_*, EPWWR_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LZBB_EAST_1U",
+              "label": "LZ E +305",
+              "when": "covers(EPWWJ_*, EPWWR_*)"
+            },
+            {
+              "kind": "station",
+              "id": "LZTT_TWR",
+              "label": "LZTT TWR",
+              "when": "covers(EPWWJ_*, EPWWR_*)"
+            },
+            {
+              "kind": "sep",
+              "label": "Malmo",
+              "when": "covers(EPWWB_*, EPWWF_*, EPWWG_*)"
+            },
+            {
+              "kind": "station",
+              "id": "ESMM_7",
+              "label": "ESMM 7 -365",
+              "when": "covers(EPWWB_*, EPWWF_*, EPWWG_*)"
+            },
+            {
+              "kind": "station",
+              "id": "ESMM_6",
+              "label": "ESMM 6 +365",
+              "when": "covers(EPWWB_*, EPWWF_*, EPWWG_*)"
+            },
+            {
+              "kind": "station",
+              "id": "ESMM_8",
+              "label": "ESMM 8 -365",
+              "when": "covers(EPWWB_*, EPWWF_*, EPWWG_*)"
+            },
+            {
+              "kind": "station",
+              "id": "ESMM_9",
+              "label": "ESMM 9 +365",
+              "when": "covers(EPWWB_*, EPWWF_*, EPWWG_*)"
+            },
+            {
+              "kind": "station",
+              "id": "ESMM_L",
+              "label": "ESMM L -195",
+              "when": "covers(EPWWB_*, EPWWF_*, EPWWG_*)"
+            },
+            {
+              "kind": "sep",
+              "label": "Kaliningrad",
+              "when": "covers(EPWWG_*, EPWWN_*)"
+            },
+            {
+              "kind": "station",
+              "id": "UMKK_ACC",
+              "label": "UMKK",
+              "when": "covers(EPWWG_*, EPWWN_*)"
+            },
+            {
+              "kind": "station",
+              "id": "UMKK_APP",
+              "label": "UMKK APP",
+              "when": "covers(EPWWG_*, EPWWN_*)"
+            },
+            {
+              "kind": "sep",
+              "label": "Vilnius",
+              "when": "covers(EPWWN_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EYVL-L",
+              "label": "EYVL L",
+              "when": "covers(EPWWN_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EYVL-M",
+              "label": "EYVL M",
+              "when": "covers(EPWWN_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EYVL-U",
+              "label": "EYVL U",
+              "when": "covers(EPWWN_*)"
+            },
+            {
+              "kind": "station",
+              "id": "EYVL-E",
+              "label": "EYVL E",
+              "when": "covers(EPWWN_*)"
+            }
+          ]
+        },
+        {
+          "label": "FIS",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": "online(EPGD_FIS) and covers(EPWWG_LOW, EPWWF_LOW, EPWWB_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS_E",
+              "label": "GD E FIS",
+              "when": "online(EPGD_FIS_E) and covers(EPWWG_LOW, EPWWN_LOW, EPWWF_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_N",
+              "label": "WA N FIS",
+              "when": "online(EPWA_FIS_N) and covers(EPWWN_LOW, EPWWG_LOW, EPWWE_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": "online(EPWA_FIS_W) and covers(EPWWC_LOW, EPWWG_LOW, EPWWD_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": "online(EPWA_FIS_C) and covers(EPWWC_LOW, EPWWE_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_E",
+              "label": "WA E FIS",
+              "when": "online(EPWA_FIS_E) and covers(EPWWE_LOW, EPWWR_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": "online(EPPO_FIS) and covers(EPWWD_LOW, EPWWB_LOW, EPWWG_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS_S",
+              "label": "PO S FIS",
+              "when": "online(EPPO_FIS_S) and covers(EPWWT_LOW, EPWWD_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS",
+              "label": "KK FIS",
+              "when": "online(EPKK_FIS) and covers(EPWWJ_LOW, EPWWT_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": "online(EPKK_FIS_E) and covers(EPWWR_LOW, EPWWJ_LOW, EPWWE_LOW)"
+            },
+            {
+              "kind": "sep",
+              "label": "other FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": "online(EPGD_FIS) and not covers(EPWWG_LOW, EPWWF_LOW, EPWWB_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS_E",
+              "label": "GD E FIS",
+              "when": "online(EPGD_FIS_E) and not covers(EPWWG_LOW, EPWWN_LOW, EPWWF_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_N",
+              "label": "WA N FIS",
+              "when": "online(EPWA_FIS_N) and not covers(EPWWN_LOW, EPWWG_LOW, EPWWE_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": "online(EPWA_FIS_W) and not covers(EPWWC_LOW, EPWWG_LOW, EPWWD_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": "online(EPWA_FIS_C) and not covers(EPWWC_LOW, EPWWE_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_E",
+              "label": "WA E FIS",
+              "when": "online(EPWA_FIS_E) and not covers(EPWWE_LOW, EPWWR_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": "online(EPPO_FIS) and not covers(EPWWD_LOW, EPWWB_LOW, EPWWG_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS_S",
+              "label": "PO S FIS",
+              "when": "online(EPPO_FIS_S) and not covers(EPWWT_LOW, EPWWD_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS",
+              "label": "KK FIS",
+              "when": "online(EPKK_FIS) and not covers(EPWWJ_LOW, EPWWT_LOW)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": "online(EPKK_FIS_E) and not covers(EPWWR_LOW, EPWWJ_LOW, EPWWE_LOW)"
+            }
+          ]
+        },
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "name": "APP Warszawa",
+      "when": "pos(EPWA_APP, EPWA_N_APP, EPWA_S_APP, EPWA_F_APP)",
+      "presets": [
+        {
+          "label": "WA TWR",
+          "kind": "station",
+          "id": "EPWA_TWR",
+          "when": "covers(EPWA_DIR, EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S) and posonline(EPWA_TWR)"
+        },
+        {
+          "label": "MO TWR",
+          "kind": "station",
+          "id": "EPMO_TWR",
+          "when": "covers(EPWA_TMA_N) and posonline(EPMO_TWR)"
+        },
+        {
+          "label": "LL TWR",
+          "kind": "station",
+          "id": "EPLL_TWR",
+          "when": "covers(EPWA_TMA_S) and posonline(EPLL_TWR)"
+        },
+        {
+          "label": "RA TWR",
+          "kind": "station",
+          "id": "EPRA_TWR",
+          "when": "covers(EPWA_TMA_S) and posonline(EPRA_TWR)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPWA_DIR",
+          "when": "posonline(EPWA_F_APP) and not pos(EPWA_F_APP)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "posonline(EPWA_APP) and not pos(EPWA_APP)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "posonline(EPWA_N_APP) and not pos(EPWA_N_APP)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPWA_TMA_S",
+          "when": "posonline(EPWA_S_APP) and not pos(EPWA_S_APP)"
+        },
+        {
+          "label": "ACC C",
+          "kind": "station",
+          "id": "EPWWC_LOW",
+          "when": ""
+        },
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E L",
+              "when": "covers(EPWA_DIR, EPWA_TMA, EPWA_TMA_N, EPWA_TMA_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": "covers(EPWA_TMA_N)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R L",
+              "when": "covers(EPWA_TMA_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J L",
+              "when": "covers(EPWA_TMA_S)"
+            }
+          ]
+        },
+        {
+          "label": "TMA",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "KK E APP",
+              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "RZ APP",
+              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+            }
+          ]
+        },
+        {
+          "label": "FIS",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "APP Krakow",
+      "when": "pos(EPKK_APP, EPKK_E_APP, EPKK_KK_APP, EPKK_KT_APP, EPKK_RZ_APP)",
+      "presets": [
+        {
+          "label": "KK TWR",
+          "kind": "station",
+          "id": "EPKK_TWR",
+          "when": "covers(EPKK_DIR, EPKK_TMA_W, EPKK_TMA_E) and posonline(EPKK_TWR)"
+        },
+        {
+          "label": "KT TWR",
+          "kind": "station",
+          "id": "EPKT_TWR",
+          "when": "covers(EPKT_DIR, EPKK_TMA_W, EPKK_TMA_E) and posonline(EPKT_TWR)"
+        },
+        {
+          "label": "RZ TWR",
+          "kind": "station",
+          "id": "EPRZ_TWR",
+          "when": "covers(EPRZ_TMA) and posonline(EPRZ_TWR)"
+        },
+        {
+          "label": "KK FIN",
+          "kind": "station",
+          "id": "EPKK_DIR",
+          "when": "posonline(EPKK_KK_APP) and not pos(EPKK_KK_APP)"
+        },
+        {
+          "label": "KT FIN",
+          "kind": "station",
+          "id": "EPKT_DIR",
+          "when": "posonline(EPKK_KT_APP) and not pos(EPKK_KT_APP)"
+        },
+        {
+          "label": "APP W",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "posonline(EPKK_APP) and not pos(EPKK_APP)"
+        },
+        {
+          "label": "APP E",
+          "kind": "station",
+          "id": "EPKK_TMA_E",
+          "when": "posonline(EPKK_E_APP) and not pos(EPKK_E_APP)"
+        },
+        {
+          "label": "RZ APP",
+          "kind": "station",
+          "id": "EPRZ_TMA",
+          "when": "posonline(EPKK_RZ_APP) and not pos(EPKK_RZ_APP)"
+        },
+        {
+          "label": "ACC J",
+          "kind": "station",
+          "id": "EPWWJ_LOW",
+          "when": "covers(EPKK_DIR, EPKT_DIR, EPKK_TMA_W, EPKK_TMA_E)"
+        },
+        {
+          "label": "ACC R",
+          "kind": "station",
+          "id": "EPWWR_LOW",
+          "when": "covers(EPRZ_TMA)"
+        },
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T L",
+              "when": "covers(EPKK_TMA_W)"
+            }
+          ]
+        },
+        {
+          "label": "TMA",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "WA N APP",
+              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "WA S APP",
+              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+            }
+          ]
+        },
+        {
+          "label": "FIS",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPKK_FIS",
+              "label": "KK FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "APP Poznan",
+      "when": "pos(EPPO_N_APP, EPPO_S_APP)",
+      "presets": [
+        {
+          "label": "PO TWR",
+          "kind": "station",
+          "id": "EPPO_TWR",
+          "when": "covers(EPPO_TMA_N, EPPO_TMA_S) and posonline(EPPO_TWR)"
+        },
+        {
+          "label": "WR TWR",
+          "kind": "station",
+          "id": "EPWR_TWR",
+          "when": "covers(EPPO_TMA_S, EPPO_TMA_N) and posonline(EPWR_TWR)"
+        },
+        {
+          "label": "ZG TWR",
+          "kind": "station",
+          "id": "EPZG_TWR",
+          "when": "covers(EPPO_TMA_N) and posonline(EPZG_TWR)"
+        },
+        {
+          "label": "KS TWR",
+          "kind": "station",
+          "id": "EPKS",
+          "when": "covers(EPPO_TMA_N) and posonline(EPKS_TWR)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "posonline(EPPO_N_APP) and not pos(EPPO_N_APP)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "posonline(EPPO_S_APP) and not pos(EPPO_S_APP)"
+        },
+        {
+          "label": "ACC D",
+          "kind": "station",
+          "id": "EPWWD_LOW",
+          "when": "covers(EPPO_TMA_N)"
+        },
+        {
+          "label": "ACC T",
+          "kind": "station",
+          "id": "EPWWT_LOW",
+          "when": "covers(EPPO_TMA_S)"
+        },
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": "covers(EPPO_TMA_N)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": "covers(EPPO_TMA_N)"
+            }
+          ]
+        },
+        {
+          "label": "TMA",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "WA N APP",
+              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "WA S APP",
+              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "KK E APP",
+              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "RZ APP",
+              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+            }
+          ]
+        },
+        {
+          "label": "FIS",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS_S",
+              "label": "PO S FIS",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "APP Gdansk",
+      "when": "pos(EPGD_APP, EPGD_L_APP)",
+      "presets": [
+        {
+          "label": "GD TWR",
+          "kind": "station",
+          "id": "EPGD_TWR",
+          "when": "covers(EPGD_LTMA, EPGD_UTMA) and posonline(EPGD_TWR)"
+        },
+        {
+          "label": "BY TWR",
+          "kind": "station",
+          "id": "EPBY_TWR",
+          "when": "covers(EPGD_UTMA) and posonline(EPBY_TWR)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPGD_UTMA",
+          "when": "posonline(EPGD_APP) and not pos(EPGD_APP)"
+        },
+        {
+          "label": "L APP",
+          "kind": "station",
+          "id": "EPGD_LTMA",
+          "when": "posonline(EPGD_L_APP) and not pos(EPGD_L_APP)"
+        },
+        {
+          "label": "ACC G",
+          "kind": "station",
+          "id": "EPWWG_LOW",
+          "when": ""
+        },
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F L",
+              "when": "covers(EPGD_UTMA, EPGD_LTMA)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_LOW",
+              "label": "B L",
+              "when": "covers(EPGD_UTMA)"
+            }
+          ]
+        },
+        {
+          "label": "TMA",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "WA N APP",
+              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "WA S APP",
+              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "KK E APP",
+              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "RZ APP",
+              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+            }
+          ]
+        },
+        {
+          "label": "FIS",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS_E",
+              "label": "GD E FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPWA TWR",
+      "when": "pos(EPWA_TWR)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPWA_DEL",
+          "when": "posonline(EPWA_DEL)"
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPWA_GND",
+          "when": "posonline(EPWA_GND)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPWA_DIR",
+          "when": "posonline(EPWA_F_APP)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "posonline(EPWA_APP) or not posonline(EPWA_N_APP, EPWA_S_APP)"
+        },
+        {
+          "label": "DEP N",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "posonline(EPWA_N_APP)"
+        },
+        {
+          "label": "DEP S",
+          "kind": "station",
+          "id": "EPWA_TMA_S",
+          "when": "posonline(EPWA_S_APP)"
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPWA GND",
+      "when": "pos(EPWA_GND)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPWA_DEL",
+          "when": "posonline(EPWA_DEL)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPWA_TWR",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "DEP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA",
+              "label": "DEP",
+              "when": "posonline(EPWA_APP) or not posonline(EPWA_N_APP, EPWA_S_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "DEP N",
+              "when": "posonline(EPWA_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "DEP S",
+              "when": "posonline(EPWA_S_APP)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPWA DEL",
+      "when": "pos(EPWA_DEL)",
+      "presets": [
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPWA_GND",
+          "when": "posonline(EPWA_GND)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPWA_TWR",
+          "when": ""
+        },
+        {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPWA_TMA",
+          "when": "posonline(EPWA_APP) or not posonline(EPWA_N_APP, EPWA_S_APP)"
+        },
+        {
+          "label": "DEP N",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": "posonline(EPWA_N_APP)"
+        },
+        {
+          "label": "DEP S",
+          "kind": "station",
+          "id": "EPWA_TMA_S",
+          "when": "posonline(EPWA_S_APP)"
+        }
+      ]
+    },
+    {
+      "name": "EPMO TWR",
+      "when": "pos(EPMO_TWR)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPMO_DEL",
+          "when": "posonline(EPMO_DEL)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPMO DEL",
+      "when": "pos(EPMO_DEL)",
+      "presets": [
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPMO_TWR",
+          "when": ""
+        },
+        {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPWA_TMA_N",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "name": "EPLL TWR",
+      "when": "pos(EPLL_TWR)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPLL_DEL",
+          "when": "posonline(EPLL_DEL)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA_S",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPLL DEL",
+      "when": "pos(EPLL_DEL)",
+      "presets": [
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPLL_TWR",
+          "when": ""
+        },
+        {
+          "label": "DEP",
+          "kind": "station",
+          "id": "EPWA_TMA_S",
+          "when": ""
+        }
+      ]
+    },
+    {
+      "name": "EPRA TWR",
+      "when": "pos(EPRA_TWR)",
+      "presets": [
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPWA_TMA_S",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWE_LOW",
+              "label": "E L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPKK TWR",
+      "when": "pos(EPKK_TWR)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPKK_DEL",
+          "when": "posonline(EPKK_DEL)"
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPKK_GND",
+          "when": "posonline(EPKK_GND)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPKK_DIR",
+          "when": "posonline(EPKK_KK_APP)"
+        },
+        {
+          "label": "APP W",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "posonline(EPKK_APP)"
+        },
+        {
+          "label": "APP E",
+          "kind": "station",
+          "id": "EPKK_TMA_E",
+          "when": "posonline(EPKK_E_APP) or not posonline(EPKK_APP)"
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS",
+              "label": "KK FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPKK GND",
+      "when": "pos(EPKK_GND)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPKK_DEL",
+          "when": "posonline(EPKK_DEL)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPKK_TWR",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "DEP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "DEP W",
+              "when": "posonline(EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "DEP E",
+              "when": "posonline(EPKK_E_APP) or not posonline(EPKK_APP)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPKK DEL",
+      "when": "pos(EPKK_DEL)",
+      "presets": [
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPKK_GND",
+          "when": "posonline(EPKK_GND)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPKK_TWR",
+          "when": ""
+        },
+        {
+          "label": "DEP W",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": "posonline(EPKK_APP)"
+        },
+        {
+          "label": "DEP E",
+          "kind": "station",
+          "id": "EPKK_TMA_E",
+          "when": "posonline(EPKK_E_APP) or not posonline(EPKK_APP)"
+        }
+      ]
+    },
+    {
+      "name": "EPKT TWR",
+      "when": "pos(EPKT_TWR)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPKT_DEL",
+          "when": "posonline(EPKT_DEL)"
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPKT_GND",
+          "when": "posonline(EPKT_GND)"
+        },
+        {
+          "label": "FIN",
+          "kind": "station",
+          "id": "EPKT_DIR",
+          "when": "posonline(EPKK_KT_APP)"
+        },
+        {
+          "label": "APP W",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": ""
+        },
+        {
+          "label": "APP E",
+          "kind": "station",
+          "id": "EPKK_TMA_E",
+          "when": "posonline(EPKK_E_APP)"
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWJ_LOW",
+              "label": "J L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS",
+              "label": "KK FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPKT GND",
+      "when": "pos(EPKT_GND)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPKT_DEL",
+          "when": "posonline(EPKT_DEL)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPKT_TWR",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "DEP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "DEP W",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "DEP E",
+              "when": "posonline(EPKK_E_APP)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPKT DEL",
+      "when": "pos(EPKT_DEL)",
+      "presets": [
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPKT_GND",
+          "when": "posonline(EPKT_GND)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPKT_TWR",
+          "when": ""
+        },
+        {
+          "label": "DEP W",
+          "kind": "station",
+          "id": "EPKK_TMA_W",
+          "when": ""
+        },
+        {
+          "label": "DEP E",
+          "kind": "station",
+          "id": "EPKK_TMA_E",
+          "when": "posonline(EPKK_E_APP)"
+        }
+      ]
+    },
+    {
+      "name": "EPRZ TWR",
+      "when": "pos(EPRZ_TWR)",
+      "presets": [
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPRZ_GND",
+          "when": "posonline(EPRZ_GND)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPRZ_TMA",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWR_LOW",
+              "label": "R L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPRZ GND",
+      "when": "pos(EPRZ_GND)",
+      "presets": [
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPRZ_TWR",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "DEP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "DEP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPPO TWR",
+      "when": "pos(EPPO_TWR)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPPO_DEL",
+          "when": "posonline(EPPO_DEL)"
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPPO_GND",
+          "when": "posonline(EPPO_GND)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": ""
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "posonline(EPPO_S_APP)"
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_LOW",
+              "label": "D L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPPO GND",
+      "when": "pos(EPPO_GND)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPPO_DEL",
+          "when": "posonline(EPPO_DEL)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPPO_TWR",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "DEP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "DEP N",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "DEP S",
+              "when": "posonline(EPPO_S_APP)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPPO DEL",
+      "when": "pos(EPPO_DEL)",
+      "presets": [
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPPO_GND",
+          "when": "posonline(EPPO_GND)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPPO_TWR",
+          "when": ""
+        },
+        {
+          "label": "DEP N",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": ""
+        },
+        {
+          "label": "DEP S",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "posonline(EPPO_S_APP)"
+        }
+      ]
+    },
+    {
+      "name": "EPWR TWR",
+      "when": "pos(EPWR_TWR)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPWR_DEL",
+          "when": "posonline(EPWR_DEL)"
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPWR_GND",
+          "when": "posonline(EPWR_GND)"
+        },
+        {
+          "label": "APP S",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "posonline(EPPO_S_APP) or not posonline(EPPO_N_APP)"
+        },
+        {
+          "label": "APP N",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "posonline(EPPO_N_APP)"
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWT_LOW",
+              "label": "T L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS_S",
+              "label": "PO S FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPWR GND",
+      "when": "pos(EPWR_GND)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "station",
+          "id": "EPWR_DEL",
+          "when": "posonline(EPWR_DEL)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPWR_TWR",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "DEP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "DEP S",
+              "when": "posonline(EPPO_S_APP) or not posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "DEP N",
+              "when": "posonline(EPPO_N_APP)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPWR DEL",
+      "when": "pos(EPWR_DEL)",
+      "presets": [
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        },
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPWR_GND",
+          "when": "posonline(EPWR_GND)"
+        },
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPWR_TWR",
+          "when": ""
+        },
+        {
+          "label": "DEP S",
+          "kind": "station",
+          "id": "EPPO_TMA_S",
+          "when": "posonline(EPPO_S_APP) or not posonline(EPPO_N_APP)"
+        },
+        {
+          "label": "DEP N",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": "posonline(EPPO_N_APP)"
+        }
+      ]
+    },
+    {
+      "name": "EPZG TWR",
+      "when": "pos(EPZG_TWR)",
+      "presets": [
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPPO_TMA_N",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWD_LOW",
+              "label": "D L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWC_LOW",
+              "label": "C L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPGD TWR",
+      "when": "pos(EPGD_TWR)",
+      "presets": [
+        {
+          "label": "GND",
+          "kind": "station",
+          "id": "EPGD_GND",
+          "when": "posonline(EPGD_GND)"
+        },
+        {
+          "label": "L APP",
+          "kind": "station",
+          "id": "EPGD_LTMA",
+          "when": "posonline(EPGD_L_APP)"
+        },
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPGD_UTMA",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_LOW",
+              "label": "B L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS_E",
+              "label": "GD E FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPGD GND",
+      "when": "pos(EPGD_GND)",
+      "presets": [
+        {
+          "label": "TWR",
+          "kind": "station",
+          "id": "EPGD_TWR",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "DEP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_LTMA",
+              "label": "L DEP",
+              "when": "posonline(EPGD_L_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "DEP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPBY TWR",
+      "when": "pos(EPBY_TWR)",
+      "presets": [
+        {
+          "label": "APP",
+          "kind": "station",
+          "id": "EPGD_UTMA",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWF_LOW",
+              "label": "F L",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWB_LOW",
+              "label": "B L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPLB TWR",
+      "when": "pos(EPLB_TWR)",
+      "presets": [
+        {
+          "label": "ACC R",
+          "kind": "station",
+          "id": "EPWWR_LOW",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_E",
+              "label": "WA E FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPSC TWR",
+      "when": "pos(EPSC_TWR)",
+      "presets": [
+        {
+          "label": "ACC B",
+          "kind": "station",
+          "id": "EPWWB_LOW",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "EPSY TWR",
+      "when": "pos(EPSY_TWR)",
+      "presets": [
+        {
+          "label": "ACC N",
+          "kind": "station",
+          "id": "EPWWN_LOW",
+          "when": ""
+        },
+        {
+          "label": "MORE",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "sep",
+              "label": "ACC",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWWG_LOW",
+              "label": "G L",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "FIS",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_N",
+              "label": "WA N FIS",
+              "when": ""
+            },
+            {
+              "kind": "sep",
+              "label": "",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EPWW_FMP",
+              "label": "FMP",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FMP",
+      "when": "pos(EPWW_FMP)",
+      "presets": [
+        {
+          "label": "DEL",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWA_DEL",
+              "label": "WA DEL",
+              "when": "posonline(EPWA_DEL, EPWA_GND, EPWA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPMO_DEL",
+              "label": "MO DEL",
+              "when": "posonline(EPMO_DEL, EPMO_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_DEL",
+              "label": "LL DEL",
+              "when": "posonline(EPLL_DEL, EPLL_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TWR",
+              "label": "RA TWR",
+              "when": "posonline(EPRA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_DEL",
+              "label": "KK DEL",
+              "when": "posonline(EPKK_DEL, EPKK_GND, EPKK_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKT_DEL",
+              "label": "KT DEL",
+              "when": "posonline(EPKT_DEL, EPKT_GND, EPKT_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TWR",
+              "label": "RZ TWR",
+              "when": "posonline(EPRZ_GND, EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_DEL",
+              "label": "PO DEL",
+              "when": "posonline(EPPO_DEL, EPPO_GND, EPPO_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWR_DEL",
+              "label": "WR DEL",
+              "when": "posonline(EPWR_DEL, EPWR_GND, EPWR_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TWR",
+              "label": "ZG TWR",
+              "when": "posonline(EPZG_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_TWR",
+              "label": "GD TWR",
+              "when": "posonline(EPGD_GND, EPGD_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TWR",
+              "label": "BY TWR",
+              "when": "posonline(EPBY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TWR",
+              "label": "LB TWR",
+              "when": "posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TWR",
+              "label": "SC TWR",
+              "when": "posonline(EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TWR",
+              "label": "SY TWR",
+              "when": "posonline(EPSY_TWR)"
+            }
+          ]
+        },
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "position",
+              "id": "EPWW_DTC_CTR",
+              "label": "DTC",
+              "when": "posonline(EPWW_DTC_CTR) and not pos(EPWW_DTC_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DT_CTR",
+              "label": "DT",
+              "when": "posonline(EPWW_DT_CTR) and not pos(EPWW_DT_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_D_CTR",
+              "label": "D",
+              "when": "posonline(EPWW_D_CTR) and not pos(EPWW_D_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_C_CTR",
+              "label": "C",
+              "when": "posonline(EPWW_C_CTR) and not pos(EPWW_C_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_J_CTR",
+              "label": "J",
+              "when": "posonline(EPWW_J_CTR) and not pos(EPWW_J_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_JR_CTR",
+              "label": "JR",
+              "when": "posonline(EPWW_JR_CTR) and not pos(EPWW_JR_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_G_CTR",
+              "label": "G",
+              "when": "posonline(EPWW_G_CTR) and not pos(EPWW_G_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_NE_CTR",
+              "label": "NE",
+              "when": "posonline(EPWW_NE_CTR) and not pos(EPWW_NE_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DBT_CTR",
+              "label": "DBT",
+              "when": "posonline(EPWW_DBT_CTR) and not pos(EPWW_DBT_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_F_CTR",
+              "label": "F",
+              "when": "posonline(EPWW_F_CTR) and not pos(EPWW_F_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_TCJ_CTR",
+              "label": "TCJ",
+              "when": "posonline(EPWW_TCJ_CTR) and not pos(EPWW_TCJ_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_FG_CTR",
+              "label": "FG",
+              "when": "posonline(EPWW_FG_CTR) and not pos(EPWW_FG_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DBF_CTR",
+              "label": "DBF",
+              "when": "posonline(EPWW_DBF_CTR) and not pos(EPWW_DBF_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_TM_CTR",
+              "label": "TM",
+              "when": "posonline(EPWW_TM_CTR) and not pos(EPWW_TM_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_N_CTR",
+              "label": "N",
+              "when": "posonline(EPWW_N_CTR) and not pos(EPWW_N_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_E_CTR",
+              "label": "E",
+              "when": "posonline(EPWW_E_CTR) and not pos(EPWW_E_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_S_CTR",
+              "label": "S",
+              "when": "posonline(EPWW_S_CTR) and not pos(EPWW_S_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_ALL_CTR",
+              "label": "ALL",
+              "when": "posonline(EPWW_ALL_CTR) and not pos(EPWW_ALL_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_ALH_CTR",
+              "label": "ALH",
+              "when": "posonline(EPWW_ALH_CTR) and not pos(EPWW_ALH_CTR)"
+            }
+          ]
+        },
+        {
+          "label": "APP",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "WA N APP",
+              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "WA S APP",
+              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "KK E APP",
+              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "RZ APP",
+              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and posonline(EPZG_TWR, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and posonline(EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+            }
+          ]
+        },
+        {
+          "label": "FMP",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EDWW-FMP",
+              "label": "EDWW FMP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "EDMM-FMP",
+              "label": "EDMM FMP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "ESAA_FMP",
+              "label": "ESAA FMP",
+              "when": ""
+            },
+            {
+              "kind": "station",
+              "id": "UMKK_TMU",
+              "label": "UMKK TMU",
+              "when": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "FIS",
+      "when": "pos(EPWW_I_CTR, EPWW_IE_CTR, EPGD_I_APP, EPGD_IE_APP, EPKK_I_APP, EPKK_IE_APP, EPPO_I_APP, EPPO_IS_APP, EPSY_I_APP, EPWA_I_APP, EPWA_IE_APP, EPWA_IW_APP)",
+      "presets": [
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "position",
+              "id": "EPWW_DTC_CTR",
+              "label": "DTC",
+              "when": "posonline(EPWW_DTC_CTR) and not pos(EPWW_DTC_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DT_CTR",
+              "label": "DT",
+              "when": "posonline(EPWW_DT_CTR) and not pos(EPWW_DT_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_D_CTR",
+              "label": "D",
+              "when": "posonline(EPWW_D_CTR) and not pos(EPWW_D_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_C_CTR",
+              "label": "C",
+              "when": "posonline(EPWW_C_CTR) and not pos(EPWW_C_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_J_CTR",
+              "label": "J",
+              "when": "posonline(EPWW_J_CTR) and not pos(EPWW_J_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_JR_CTR",
+              "label": "JR",
+              "when": "posonline(EPWW_JR_CTR) and not pos(EPWW_JR_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_G_CTR",
+              "label": "G",
+              "when": "posonline(EPWW_G_CTR) and not pos(EPWW_G_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_NE_CTR",
+              "label": "NE",
+              "when": "posonline(EPWW_NE_CTR) and not pos(EPWW_NE_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DBT_CTR",
+              "label": "DBT",
+              "when": "posonline(EPWW_DBT_CTR) and not pos(EPWW_DBT_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_F_CTR",
+              "label": "F",
+              "when": "posonline(EPWW_F_CTR) and not pos(EPWW_F_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_TCJ_CTR",
+              "label": "TCJ",
+              "when": "posonline(EPWW_TCJ_CTR) and not pos(EPWW_TCJ_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_FG_CTR",
+              "label": "FG",
+              "when": "posonline(EPWW_FG_CTR) and not pos(EPWW_FG_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DBF_CTR",
+              "label": "DBF",
+              "when": "posonline(EPWW_DBF_CTR) and not pos(EPWW_DBF_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_TM_CTR",
+              "label": "TM",
+              "when": "posonline(EPWW_TM_CTR) and not pos(EPWW_TM_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_N_CTR",
+              "label": "N",
+              "when": "posonline(EPWW_N_CTR) and not pos(EPWW_N_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_E_CTR",
+              "label": "E",
+              "when": "posonline(EPWW_E_CTR) and not pos(EPWW_E_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_S_CTR",
+              "label": "S",
+              "when": "posonline(EPWW_S_CTR) and not pos(EPWW_S_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_ALL_CTR",
+              "label": "ALL",
+              "when": "posonline(EPWW_ALL_CTR) and not pos(EPWW_ALL_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_ALH_CTR",
+              "label": "ALH",
+              "when": "posonline(EPWW_ALH_CTR) and not pos(EPWW_ALH_CTR)"
+            }
+          ]
+        },
+        {
+          "label": "APP",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "WA N APP",
+              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "WA S APP",
+              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "KK E APP",
+              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "RZ APP",
+              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and posonline(EPZG_TWR, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and posonline(EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+            }
+          ]
+        },
+        {
+          "label": "TWR",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWA_TWR",
+              "label": "WA TWR",
+              "when": "posonline(EPWA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPMO_TWR",
+              "label": "MO TWR",
+              "when": "posonline(EPMO_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TWR",
+              "label": "LL TWR",
+              "when": "posonline(EPLL_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TWR",
+              "label": "RA TWR",
+              "when": "posonline(EPRA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TWR",
+              "label": "KK TWR",
+              "when": "posonline(EPKK_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKT_TWR",
+              "label": "KT TWR",
+              "when": "posonline(EPKT_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TWR",
+              "label": "RZ TWR",
+              "when": "posonline(EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TWR",
+              "label": "PO TWR",
+              "when": "posonline(EPPO_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWR_TWR",
+              "label": "WR TWR",
+              "when": "posonline(EPWR_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TWR",
+              "label": "ZG TWR",
+              "when": "posonline(EPZG_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_TWR",
+              "label": "GD TWR",
+              "when": "posonline(EPGD_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TWR",
+              "label": "BY TWR",
+              "when": "posonline(EPBY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TWR",
+              "label": "LB TWR",
+              "when": "posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TWR",
+              "label": "SC TWR",
+              "when": "posonline(EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TWR",
+              "label": "SY TWR",
+              "when": "posonline(EPSY_TWR)"
+            }
+          ]
+        },
+        {
+          "label": "FIS",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": "online(EPGD_FIS) and not covers(EPGD_FIS)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS_E",
+              "label": "GD E FIS",
+              "when": "online(EPGD_FIS_E) and not covers(EPGD_FIS_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_N",
+              "label": "WA N FIS",
+              "when": "online(EPWA_FIS_N) and not covers(EPWA_FIS_N)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": "online(EPWA_FIS_W) and not covers(EPWA_FIS_W)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": "online(EPWA_FIS_C) and not covers(EPWA_FIS_C)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_E",
+              "label": "WA E FIS",
+              "when": "online(EPWA_FIS_E) and not covers(EPWA_FIS_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": "online(EPPO_FIS) and not covers(EPPO_FIS)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS_S",
+              "label": "PO S FIS",
+              "when": "online(EPPO_FIS_S) and not covers(EPPO_FIS_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS",
+              "label": "KK FIS",
+              "when": "online(EPKK_FIS) and not covers(EPKK_FIS)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": "online(EPKK_FIS_E) and not covers(EPKK_FIS_E)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Default",
+      "when": "",
+      "presets": [
+        {
+          "label": "ACC",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "position",
+              "id": "EPWW_DTC_CTR",
+              "label": "DTC",
+              "when": "posonline(EPWW_DTC_CTR) and not pos(EPWW_DTC_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DT_CTR",
+              "label": "DT",
+              "when": "posonline(EPWW_DT_CTR) and not pos(EPWW_DT_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_D_CTR",
+              "label": "D",
+              "when": "posonline(EPWW_D_CTR) and not pos(EPWW_D_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_C_CTR",
+              "label": "C",
+              "when": "posonline(EPWW_C_CTR) and not pos(EPWW_C_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_J_CTR",
+              "label": "J",
+              "when": "posonline(EPWW_J_CTR) and not pos(EPWW_J_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_JR_CTR",
+              "label": "JR",
+              "when": "posonline(EPWW_JR_CTR) and not pos(EPWW_JR_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_G_CTR",
+              "label": "G",
+              "when": "posonline(EPWW_G_CTR) and not pos(EPWW_G_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_NE_CTR",
+              "label": "NE",
+              "when": "posonline(EPWW_NE_CTR) and not pos(EPWW_NE_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DBT_CTR",
+              "label": "DBT",
+              "when": "posonline(EPWW_DBT_CTR) and not pos(EPWW_DBT_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_F_CTR",
+              "label": "F",
+              "when": "posonline(EPWW_F_CTR) and not pos(EPWW_F_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_TCJ_CTR",
+              "label": "TCJ",
+              "when": "posonline(EPWW_TCJ_CTR) and not pos(EPWW_TCJ_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_FG_CTR",
+              "label": "FG",
+              "when": "posonline(EPWW_FG_CTR) and not pos(EPWW_FG_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_DBF_CTR",
+              "label": "DBF",
+              "when": "posonline(EPWW_DBF_CTR) and not pos(EPWW_DBF_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_TM_CTR",
+              "label": "TM",
+              "when": "posonline(EPWW_TM_CTR) and not pos(EPWW_TM_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_N_CTR",
+              "label": "N",
+              "when": "posonline(EPWW_N_CTR) and not pos(EPWW_N_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_E_CTR",
+              "label": "E",
+              "when": "posonline(EPWW_E_CTR) and not pos(EPWW_E_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_S_CTR",
+              "label": "S",
+              "when": "posonline(EPWW_S_CTR) and not pos(EPWW_S_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_ALL_CTR",
+              "label": "ALL",
+              "when": "posonline(EPWW_ALL_CTR) and not pos(EPWW_ALL_CTR)"
+            },
+            {
+              "kind": "position",
+              "id": "EPWW_ALH_CTR",
+              "label": "ALH",
+              "when": "posonline(EPWW_ALH_CTR) and not pos(EPWW_ALH_CTR)"
+            }
+          ]
+        },
+        {
+          "label": "APP",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_N",
+              "label": "WA N APP",
+              "when": "not covers(EPWA_TMA_N) and posonline(EPWA_N_APP, EPWA_S_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_TMA_S",
+              "label": "WA S APP",
+              "when": "not covers(EPWA_TMA_S) and posonline(EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_W",
+              "label": "KK APP",
+              "when": "not covers(EPKK_TMA_W) and posonline(EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TMA_E",
+              "label": "KK E APP",
+              "when": "not covers(EPKK_TMA_E) and posonline(EPKK_E_APP, EPKK_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TMA",
+              "label": "RZ APP",
+              "when": "not covers(EPRZ_TMA) and posonline(EPKK_RZ_APP, EPKK_E_APP, EPKK_APP, EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_N",
+              "label": "PO N APP",
+              "when": "not covers(EPPO_TMA_N) and posonline(EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TMA_S",
+              "label": "PO S APP",
+              "when": "not covers(EPPO_TMA_S) and posonline(EPPO_S_APP, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_UTMA",
+              "label": "GD APP",
+              "when": "not covers(EPGD_UTMA) and posonline(EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TMA",
+              "label": "LL TMA",
+              "when": "not covers(EPLL_TMA) and posonline(EPLL_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TMA",
+              "label": "RA TMA",
+              "when": "not covers(EPRA_TMA) and posonline(EPRA_TWR, EPWA_S_APP, EPWA_N_APP, EPWA_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TMA",
+              "label": "LB TMA",
+              "when": "not covers(EPLB_TMA) and posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TMA",
+              "label": "BY TMA",
+              "when": "not covers(EPBY_TMA) and posonline(EPBY_TWR, EPGD_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TMA",
+              "label": "ZG TMA",
+              "when": "not covers(EPZG_TMA) and posonline(EPZG_TWR, EPPO_N_APP)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TMA",
+              "label": "SC TMA",
+              "when": "not covers(EPSC_TMA) and posonline(EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TMA",
+              "label": "SY TMA",
+              "when": "not covers(EPSY_TMA) and posonline(EPSY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPDE_MTMA",
+              "label": "DE MTMA",
+              "when": "not covers(EPDE_MTMA) and posonline(EPDE_APP)"
+            }
+          ]
+        },
+        {
+          "label": "TWR",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPWA_TWR",
+              "label": "WA TWR",
+              "when": "posonline(EPWA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPMO_TWR",
+              "label": "MO TWR",
+              "when": "posonline(EPMO_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLL_TWR",
+              "label": "LL TWR",
+              "when": "posonline(EPLL_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRA_TWR",
+              "label": "RA TWR",
+              "when": "posonline(EPRA_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_TWR",
+              "label": "KK TWR",
+              "when": "posonline(EPKK_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKT_TWR",
+              "label": "KT TWR",
+              "when": "posonline(EPKT_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPRZ_TWR",
+              "label": "RZ TWR",
+              "when": "posonline(EPRZ_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_TWR",
+              "label": "PO TWR",
+              "when": "posonline(EPPO_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWR_TWR",
+              "label": "WR TWR",
+              "when": "posonline(EPWR_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPZG_TWR",
+              "label": "ZG TWR",
+              "when": "posonline(EPZG_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_TWR",
+              "label": "GD TWR",
+              "when": "posonline(EPGD_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPBY_TWR",
+              "label": "BY TWR",
+              "when": "posonline(EPBY_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPLB_TWR",
+              "label": "LB TWR",
+              "when": "posonline(EPLB_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSC_TWR",
+              "label": "SC TWR",
+              "when": "posonline(EPSC_TWR)"
+            },
+            {
+              "kind": "station",
+              "id": "EPSY_TWR",
+              "label": "SY TWR",
+              "when": "posonline(EPSY_TWR)"
+            }
+          ]
+        },
+        {
+          "label": "FIS",
+          "kind": "folder",
+          "id": "",
+          "when": "",
+          "entries": [
+            {
+              "kind": "station",
+              "id": "EPGD_FIS",
+              "label": "GD FIS",
+              "when": "online(EPGD_FIS)"
+            },
+            {
+              "kind": "station",
+              "id": "EPGD_FIS_E",
+              "label": "GD E FIS",
+              "when": "online(EPGD_FIS_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_N",
+              "label": "WA N FIS",
+              "when": "online(EPWA_FIS_N)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_W",
+              "label": "WA W FIS",
+              "when": "online(EPWA_FIS_W)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_C",
+              "label": "WA C FIS",
+              "when": "online(EPWA_FIS_C)"
+            },
+            {
+              "kind": "station",
+              "id": "EPWA_FIS_E",
+              "label": "WA E FIS",
+              "when": "online(EPWA_FIS_E)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS",
+              "label": "PO FIS",
+              "when": "online(EPPO_FIS)"
+            },
+            {
+              "kind": "station",
+              "id": "EPPO_FIS_S",
+              "label": "PO S FIS",
+              "when": "online(EPPO_FIS_S)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS",
+              "label": "KK FIS",
+              "when": "online(EPKK_FIS)"
+            },
+            {
+              "kind": "station",
+              "id": "EPKK_FIS_E",
+              "label": "KK E FIS",
+              "when": "online(EPKK_FIS_E)"
+            }
+          ]
+        },
+        {
+          "label": "FMP",
+          "kind": "station",
+          "id": "EPWW_FMP",
+          "when": ""
+        }
+      ]
+    }
+  ]
+}

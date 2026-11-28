@@ -1111,8 +1111,12 @@
       item.querySelector('.addRow').hidden = !dir;
     };
     const addEntry = () => {
-      const v = q('add').value.trim();
+      let v = q('add').value.trim();
       if (!v) return;
+      // A suggested ID that contains spaces (e.g. "LKAA NL") is quoted so it is not read as ID + label.
+      if (/\s/.test(v) && [...document.querySelectorAll('#dlAll option')].some((o) => o.value === v)) {
+        v = v.replace(/^(pos:)?(.*)$/i, (m, pre, id) => `${pre || ''}"${id}"`);
+      }
       const ta = q('entries');
       const cur = ta.value.replace(/\s+$/, '');
       ta.value = (cur ? cur + '\n' : '') + v + (v.startsWith('---') ? '' : ' ');
