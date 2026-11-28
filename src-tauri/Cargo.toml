@@ -1,6 +1,6 @@
 [package]
 name = "vacs-mini"
-version = "1.0.2"
+version = "1.0.3"
 description = "Compact remote panel for vacs (Remote Control API)"
 edition = "2021"
 

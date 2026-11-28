@@ -161,6 +161,11 @@
   }
 
   const loggedCondErrors = new Set();
+  function logOnce(text) {
+    if (loggedCondErrors.has(text)) return;
+    loggedCondErrors.add(text);
+    log('!', text);
+  }
   function condTrue(src, ctx) {
     if (!src) return true;
     const err = COND.error(src);
@@ -287,8 +292,18 @@
     return c;
   }
 
+  // vacs sends invitedTargets as an array of CallTarget, but joinedParticipants as an object
+  // { <clientId>: CallTarget }. Both are kept as arrays here; a joined entry also carries its client ID.
+  function partyList(x) {
+    if (Array.isArray(x)) return x;
+    if (x && typeof x === 'object') {
+      return Object.entries(x).map(([cid, t]) => (t && typeof t === 'object' ? Object.assign({ client: cid }, t) : { client: cid }));
+    }
+    return [];
+  }
+
   function mergeTargets(c, list) {
-    (list || []).forEach((t) => {
+    partyList(list).forEach((t) => {
       const ks = keysOf(t);
       if (!c.targets.some((x) => keysOf(x).some((k) => ks.includes(k)))) c.targets.push(t);
     });
@@ -494,8 +509,8 @@
         dir: mine ? 'out' : 'in',
         prio: !!p.prio,
         src: p.source || null,
-        invited: p.invitedTargets || [],
-        joined: p.joinedParticipants || [],
+        invited: partyList(p.invitedTargets),
+        joined: partyList(p.joinedParticipants),
       });
       if (p.target) mergeTargets(c, [p.target]);
     },
@@ -513,8 +528,8 @@
       if (!p || !p.callId) return;
       const c = S.calls.get(p.callId);
       if (!c) return;
-      c.invited = p.invitedTargets || [];
-      c.joined = p.joinedParticipants || [];
+      c.invited = partyList(p.invitedTargets);
+      c.joined = partyList(p.joinedParticipants);
       if (c.dir === 'out') {
         const self = selfKeys();
         const others = c.joined.filter((x) => !keysOf(x).some((k) => self.has(k)));
@@ -525,7 +540,7 @@
       if (!p || !p.callId) return;
       const c = S.calls.get(p.callId);
       const rejected = new Set();
-      (p.targets || []).forEach((t) => keysOf(t).forEach((k) => rejected.add(k)));
+      partyList(p.targets).forEach((t) => keysOf(t).forEach((k) => rejected.add(k)));
       const until = Date.now() + REJECT_FLASH_MS;
       rejected.forEach((k) => S.flash.set(k, until));
       setTimeout(render, REJECT_FLASH_MS + 50);
@@ -534,7 +549,7 @@
       c.targets = c.targets.filter(keep);
       c.invited = c.invited.filter(keep);
       if (c.dir === 'out' && c.state !== 'active' && !c.targets.length && !c.invited.length) endCallLocal(c.id);
-      setStatus(`Rejected: ${(p.targets || []).map(labelOf).join(', ')}`, true, 4000);
+      setStatus(`Rejected: ${partyList(p.targets).map(labelOf).join(', ')}`, true, 4000);
     },
     'signaling:call-end': (callId) => endCallLocal(callId),
     'signaling:force-call-end': (callId) => endCallLocal(callId),
@@ -834,7 +849,14 @@
     }
     used.forEach(({ p, i }) => {
       const isFolder = p.kind === 'folder';
-      const st = isFolder ? folderState(p, ctx) : presetState(p);
+      let st;
+      try {
+        st = isFolder ? folderState(p, ctx) : presetState(p);
+      } catch (e) {
+        // one broken tile must not take down the panel and the action button
+        logOnce(`tile ${p.label || p.id}: ${e.message}`);
+        st = { cls: '', sub: '!' };
+      }
       const b = document.createElement('button');
       b.className = 'preset ' + st.cls;
       b.title = isFolder
@@ -853,7 +875,7 @@
     });
     layoutTiles();
 
-    syncFolder();
+    try { syncFolder(); } catch (e) { logOnce(`folder list: ${e.message}`); }
 
     // actions
     const prim = $('btnPrimary');

@@ -150,8 +150,8 @@ windows and no config file (settings live in browser storage); `?addr=host:port`
 
 ## Known limitations / to verify against live vacs
 
-- The shape of `invitedTargets` / `joinedParticipants` is not documented exactly; the parser is tolerant
-  (CallTarget, CallSource or CID). The log in the settings shows raw payloads (*Copy log*).
+- `invitedTargets` is an array of CallTarget, `joinedParticipants` an object `{ clientId: CallTarget }` (as in the vacs
+  client source); both are read either way. The log in the settings shows raw payloads (*Copy log*).
 - Call source station: auto = `defaultCallSources[0]`, then the own station; on `invalid-argument` it retries
   without `stationId`.
 - A call already in progress when vacs mini starts is not shown (call state is only in the unstable `store:sync`).
